@@ -28,6 +28,7 @@ from spark_bench.libero_pro.motion import (
     gripper_action,
     gripper_action_hold,
     joint_move,
+    sim_step,
     move_to,
     move_to_pose,
 )
@@ -282,8 +283,15 @@ class LiberoExecutor(BindingMixin, GraspCloseMixin, TreeMixin):
         trace = getattr(self.cfg, '_trace', None)
         if trace is not None:
             trace.enter_note(act_idx, atype, params.get('keypoint_label'))
-        if handler is not None:
-            handler(self, params)
+        ev = {'i': act_idx, 'type': atype, 'label': params.get('keypoint_label'),
+              't0': time.time(), 'step0': sim_step(getattr(self, 'env', None))}
+        try:
+            if handler is not None:
+                handler(self, params)
+        finally:   # one record per executed step, also when the episode clock ends inside it
+            ev.update(t1=time.time(), step1=sim_step(getattr(self, 'env', None)),
+                      ok=self.abort is None and not getattr(self, 'pick_failed', None))
+            self.trial_meta.setdefault('step_events', []).append(ev)
         return self.abort is None
 
     def _maybe_refresh_perception(self, act: dict) -> None:

@@ -15,6 +15,7 @@ writes into the event's 'truth' field, which nothing reads back during a run.
 from __future__ import annotations
 
 import dataclasses
+import time
 from typing import Optional
 
 import mujoco
@@ -22,6 +23,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from spark_bench.dyn.bodies import find_free_joint_for_hint
+from spark_bench.libero_pro.motion import sim_step
 from spark_bench.libero_pro.perception import redetect_agentview, redetect_wrist
 from spark_bench.libero_pro.primitives._common import fuzzy_get_det, mask_points_3d
 from spark_bench.libero_pro.telemetry import find_finger_qpos_addrs, read_aperture
@@ -67,7 +69,8 @@ def simulator_truth(ex) -> dict:
 
 
 def _record_check(ex, check: str, status: str, reason: str, **kw) -> bool:
-    rec = {'check': check, 'status': status, 'reason': reason, 'truth': simulator_truth(ex), **kw}
+    rec = {'check': check, 'status': status, 'reason': reason, 'truth': simulator_truth(ex),
+           't': time.time(), 'step': sim_step(getattr(ex, 'env', None)), **kw}
     ex.trial_meta.setdefault('pc_events', []).append(rec)
     return status != 'fail'
 

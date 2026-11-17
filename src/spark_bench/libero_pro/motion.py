@@ -131,6 +131,11 @@ def contact_stall(ee, target, xy_tol: float = 0.03) -> bool:
     return bool(np.hypot(d[0], d[1]) < xy_tol or d[2] < -0.01)
 
 
+def sim_step(env) -> int:
+    """Simulator control step of the episode clock, -1 when the env has none."""
+    return int(getattr(getattr(env, 'env', None), 'timestep', -1))
+
+
 def step_env(env, action: np.ndarray) -> bool:
     """
     env.step that swallows ValueError and returns done=True on failure.

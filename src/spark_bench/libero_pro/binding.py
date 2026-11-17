@@ -12,7 +12,7 @@ from typing import Optional
 
 import numpy as np
 
-from spark_bench.libero_pro.motion import FOLLOW_RETARGET, MOTION_FIX, move_to
+from spark_bench.libero_pro.motion import FOLLOW_RETARGET, MOTION_FIX, move_to, sim_step
 from spark_core.binding import (
     mark_no_evidence,
     STATUS_MISSING,
@@ -262,6 +262,7 @@ class BindingMixin:
             mark_no_evidence(sd, set(self._fresh_dets) | set(self._fresh_out_of_gate))
         rec = sd.to_meta()
         rec['context'] = context
+        rec['step'] = sim_step(getattr(self, 'env', None))
         if action_idx is not None:
             rec['action_idx'] = action_idx
         if self._sticky_flags:
@@ -296,7 +297,8 @@ class BindingMixin:
                     self._shift_binding(sd.target_key, cur)
                 self.trial_meta.setdefault('retarget_events', []).append({
                     'label': sd.target_key, 'delta_cm': round(delta_cm, 2),
-                    'context': context, 't_flag': sd.t, 't_resume': time.time()})
+                    'context': context, 't_flag': sd.t, 't_resume': time.time(),
+                    'step': sim_step(getattr(self, 'env', None))})
                 if cfg.verbose:
                     print(f"[Retarget] {sd.target_key} moved {delta_cm:.1f}cm (< {cfg.retarget_max_cm}cm); "
                           f"re-aimed at fresh detection ({context})")

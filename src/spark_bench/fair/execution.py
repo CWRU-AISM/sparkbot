@@ -21,7 +21,7 @@ from spark_bench.fair.planning import _plan, _run_label_validator, same_object_p
 from spark_bench.libero_pro.bddl import object_phrases
 from spark_bench.libero_pro.binding import keep_pick_binding
 from spark_bench.libero_pro.executor import _flatten_tree, execute_on_libero
-from spark_bench.libero_pro.motion import MOTION_FIX, PICK_INSTANCE_CHECK
+from spark_bench.libero_pro.motion import MOTION_FIX, PICK_INSTANCE_CHECK, sim_step
 from spark_bench.libero_pro.perception import (
     detect_scene,
     get_sam3,
@@ -301,7 +301,7 @@ def _layered_recovery(env, model, data, cfg: FairConfig, sam3,
                 'target_label': target_label,
                 'diff_status': getattr(sd, 'target_status', None),
                 'detection_confidence': verify.get('detection_confidence'),
-                't': time.time()}
+                't': time.time(), 'step': sim_step(env)}
         meta.setdefault('recovery_attributions', []).append(rec)
         if cfg.verbose:
             log.info("recovery attempt %d: layer=%s target=%r diff=%s", attempt, layer.value, target_label,
@@ -349,6 +349,7 @@ def _layered_recovery(env, model, data, cfg: FairConfig, sam3,
                 score_cur, target_label = swap
 
         rec['t_resume'] = time.time()
+        rec['step_resume'] = sim_step(env)
         n_g = len(meta.get('grasp_outcomes') or [])
         _execute(env, score_cur, det_cur, instruction, cfg, sam3,
                   prompts=prompts, trial_meta=trial_meta)
@@ -482,13 +483,16 @@ def run_spark_on_libero_env(env, prompts: list, instruction: str,
             r = redetect_agentview(env, sam3, prompts, cfg, all_instances=True, render_only=True)
             return list(getattr(r, 'dets', None) or []) if r is not None else None
 
-        for _ in range(2):
+        for k in range(2):
+            ev = {'attempt': k, 'action': 'redetect_failed', 't': time.time(), 'step': sim_step(env)}
+            trial_meta.setdefault('replan_events', []).append(ev)
             _retract_arm(env, model, data, ee_site)
             # Re-check goal predicate AFTER retract. For push tasks the
             # plate may still be sliding when the post-execute check fires;
             # once the arm lifts and the sim settles the predicate often
             # flips True, and a further recovery push would knock it out.
             if _oracle_gate(env):
+                ev['action'] = 'goal_met'
                 success = True
                 break
             det2 = _redetect(env, sam3, prompts, cfg)
@@ -502,6 +506,7 @@ def run_spark_on_libero_env(env, prompts: list, instruction: str,
                             picks=picks, places=places,
                             pick_counts=pick_counts, prompts=prompts)
             if not score2:
+                ev['action'] = 'replan_failed'
                 continue
             score2 = _run_label_validator(
                 cfg, score2, det2.det_map, instruction, det2.rgb,
@@ -510,6 +515,7 @@ def run_spark_on_libero_env(env, prompts: list, instruction: str,
                 slot_key='validator_actions_recovery',
                 picks=picks, places=places, pick_counts=pick_counts)
             _stash_bt(trial_meta, score2, key='bt_yaml_recovery')
+            ev.update(action='replan', t_resume=time.time(), step_resume=sim_step(env))
             n_g = len(trial_meta.get('grasp_outcomes') or [])
             _execute(env, score2, det2, instruction, cfg, sam3,
                       prompts=prompts, trial_meta=trial_meta)

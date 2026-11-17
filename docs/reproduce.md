@@ -65,6 +65,20 @@ Planner-written plans on the same displaced trials, same command form.
 | New plan | 120 / 104 / 70 / 72 | `llm-replan_st_fs_ud_vs_pc_mf_ip` | 123 / 108 / 84 / 89 | `llm-replan_sdx_st_fs_ud_vs_pc_mf_ip` |
 | Ladder | 120 / 111 / 85 / 91 | `llm-lr_st_fs_ud_vs_pc_mf_ip` | 123 / 114 / 95 / 105 | `llm-on_st_fs_ud_vs_pc_mf_ip` |
 
+## Trial records
+
+Each trial in a result file carries a timeline. Every entry has `step`, the simulator control step of the
+episode, so entries from different lists sort into one sequence and line up with video frames.
+
+| Key | One entry per | Fields |
+|---|---|---|
+| `step_events` | executed plan step | `i`, `type`, `label`, `t0`, `t1`, `step0`, `step1`, `ok` |
+| `pc_events` | check written in the plan | `check`, `status`, `reason`, `t`, `step` |
+| `grasp_outcomes` | gripper close | `outcome`, apertures, `t`, `label` |
+| `recovery_attributions` | pass of the recovery ladder | `layer`, `action` (rebind, local_retry, replan), `t`, `step`, `t_resume`, `step_resume` |
+| `replan_events` | pass of the new-plan recovery | `attempt`, `action`, `t`, `step`, `t_resume`, `step_resume` |
+| `scene_diffs`, `retarget_events` | object-motion check, retarget | `step` and the check's own fields |
+
 ## Arms
 
 `scripts/run_item.sh` maps the arm token at the end of each item to flags:
