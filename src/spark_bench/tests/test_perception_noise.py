@@ -144,6 +144,7 @@ def test_partial_views(stub):
 
 
 def test_runner_refuses_noise_on_scored_seeds():
+    pytest.importorskip('libero')   # the runner imports the simulator
     from spark_bench.run_libero_pro import run_suite
     with pytest.raises(ValueError, match='dev'):
         run_suite(_cfg(seg_noise_px=2))
