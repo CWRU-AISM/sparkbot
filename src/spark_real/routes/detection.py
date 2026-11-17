@@ -20,11 +20,11 @@ from spark_core.sam3 import ObjectDetection
 from spark_real.perception.prompts import PromptCountMismatch
 from spark_real.pipeline import PROPOSER_MODES, normalize_proposer_mode
 from spark_real.routes import state
-from spark_real.routes import state, streaming
+from spark_real.routes import streaming
 from spark_real.routes.state import BoxDetectRequest, ClickDetectRequest, DetectRequest
 from spark_real.routes.state import DetectApproveRequest
 from spark_real.routes.visualization import create_detection_overlay, create_tiled_detection_overlay, serialize_detections
-from spark_real.routes.visualization import depth_to_colormap, draw_bbox_overlay, draw_grasp_preview, encode_image_b64, serialize_detections
+from spark_real.routes.visualization import depth_to_colormap, draw_bbox_overlay, draw_grasp_preview, encode_image_b64
 
 
 logger = logging.getLogger(__name__)

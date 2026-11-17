@@ -4,7 +4,7 @@
 from dataclasses import dataclass, field
 from scipy.spatial.transform import Rotation
 from typing import Optional
-from typing import Optional, Tuple
+from typing import Tuple
 import logging
 import numpy as np
 import os

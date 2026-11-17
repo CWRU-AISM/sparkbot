@@ -5,13 +5,11 @@ from __future__ import annotations
 
 
 from dataclasses import dataclass
-from dataclasses import dataclass, field
-from dataclasses import dataclass, field, replace
+from dataclasses import field
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
-from typing import Any, Dict, List, Optional, Tuple
-from typing import Dict, List, Sequence
-from typing import TYPE_CHECKING, Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Iterable
 import json
 import logging
 import os
@@ -23,7 +21,6 @@ import yaml
 
 from spark_real.bt_library import count_differs
 from spark_real.bt_library import _jaccard, _tokens, near_exact_key, normalize_instruction
-from spark_real.bt_library import near_exact_key, normalize_instruction
 from spark_real.config import CONFIGS_DIR
 
 

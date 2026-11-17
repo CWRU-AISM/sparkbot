@@ -19,7 +19,6 @@ import time
 
 from spark_core.mask_obb import _cloud_median_world, _world_xy_pca_obb
 from spark_core.util import as_bool, det_field
-from spark_core.util import det_field
 from spark_real import recording as run_timing
 from spark_real.control import success_verifier
 from spark_real.control.common import ExecutionResult

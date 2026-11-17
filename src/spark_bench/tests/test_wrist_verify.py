@@ -2,7 +2,6 @@
 from types import SimpleNamespace
 
 import numpy as np
-import pytest
 
 from spark_bench.libero_pro.perception import wrist_verify as wv
 

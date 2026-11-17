@@ -10,13 +10,11 @@ import time
 
 
 from spark_core.binding import STICKY_AMBIGUOUS, STICKY_ASSOCIATED, STICKY_NO_CANDIDATES, STICKY_OUT_OF_GATE, _labels_match, dedup_candidate_indices, is_self_occluded, sticky_associate
-from spark_core.binding import _labels_match
-from spark_core.binding import dedup_candidate_indices
 from spark_core.util import det_field
 from spark_real import recording as run_timing
 from spark_real.control.common import ExecutionResult
 from spark_real.control.common import PrimitiveTrace, TraceWriter, detection_summary
-from spark_real.control.common import TRAY_FALLBACK_HALF_EXTENT_M, container_region, xy_inside_container
+from spark_real.control.common import xy_inside_container
 from spark_real.skills import registry as skill_registry
 
 
@@ -810,11 +808,6 @@ def verify_placement(executor, pick_label, place_label):
 # container_region / xy_inside_container / TRAY_FALLBACK_HALF_EXTENT_M live in
 # the leaf control.common (numpy-only) so skills can use them
 # without a circular import through skills.registry. Re-exported here.
-from spark_real.control.common import (  # noqa: E402,F401
-    TRAY_FALLBACK_HALF_EXTENT_M,
-    container_region,
-    xy_inside_container,
-)
 
 # A destination only acts as a "container" for the in-tray grasp guard if it is
 # plausibly a receptacle: detected slots, or a label that reads like one.

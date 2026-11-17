@@ -5,11 +5,10 @@ from __future__ import annotations
 
 
 from dataclasses import dataclass
-from dataclasses import dataclass, field
+from dataclasses import field
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Set, Tuple
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Tuple
+from typing import Iterable, Set
 import logging
 import math
 import numpy as np
@@ -17,10 +16,9 @@ import time
 
 
 from spark_core.util import as_bool, det_field
-from spark_core.util import det_field
 from spark_real.bt_library import LabelResolvingDetectionMap, canon_label
-from spark_real.control.common import _LABEL_KEYS, _REFERENCE_KEYS, _SCHEMA, STACKED_DZ_MIN_M, Predicate, VerifyBlockError, VerifySpec
 from spark_real.control.common import _SCHEMA, STACKED_DZ_MIN_M, Predicate, VerifyBlockError, VerifySpec
+from spark_real.control.common import _LABEL_KEYS  # noqa: F401  (the planner-payload test compares it with the planner's copy)
 from spark_real.control.common import xy_inside_container
 
 

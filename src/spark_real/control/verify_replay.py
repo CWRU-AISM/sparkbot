@@ -2,14 +2,13 @@
 
 
 from typing import Any, List, Optional, Sequence, Tuple
-from typing import Optional, Sequence
 import logging
 import numpy as np
 import os
 
 
 from spark_real.control.predicates import FAIL, PASS
-from spark_real.control.predicates import FAIL, VerifyOutcome
+from spark_real.control.predicates import VerifyOutcome
 
 
 # Pre-retry retreat. The lift is vertical only and happens before any lateral

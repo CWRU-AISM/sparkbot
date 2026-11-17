@@ -249,7 +249,6 @@ try:
 except ImportError:
     HAS_CV2 = False
 from spark_real.perception.cameras import (
-    USB_LIFECYCLE_LOCK,
     CameraConfig,
     await_teardown_clear,
     usb_reset_disabled,

@@ -887,7 +887,6 @@ def report(trials, refs, scores, out: Path, refs_st=None, scores_st=None) -> Non
     fl = wdet['dtw_whole_world']['_flags'][0.05]
     P(f"{'dtw_whole_world':28s} scored on whole trial: recovered flagged {fl[rec_mask].mean():.3f}, first-try flagged {fl[fo_mask].mean():.3f}")
     # The same recovered trials scored on their first attempt, which did fail.
-    k2i = {r['key']: i for i, r in enumerate(first_rows)}
     for name in fdet:
         fl = fdet[name]['_flags'][0.05]
         ks = [i for i, t in enumerate(first_ts) if t['success'] and t['n_attempts'] > 1]

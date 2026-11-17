@@ -6,13 +6,12 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 from dataclasses import dataclass
-from dataclasses import dataclass, field
+from dataclasses import field
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Sequence, Tuple
-from typing import Any, Dict, List, Optional
-from typing import Callable, Dict, Optional
-from typing import Iterator, Optional, Sequence
 from typing import Optional
+from typing import Callable
+from typing import Iterator
 import json
 import logging
 import math

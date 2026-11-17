@@ -23,7 +23,7 @@ from spark_real.control.executor import ExecutionResult
 from spark_real.control.predicates import UNVERIFIED
 from spark_real.control.safe_robot import Obstacle, SafeRobot
 from spark_real.control.success_verifier import scene_views
-from spark_real.control.success_verifier import scene_views, task_success
+from spark_real.control.success_verifier import task_success
 from spark_real.perception.detection_fusion import fusion_map_fields
 from spark_real.planning import tool_ends
 from spark_real.planning.plan_annotate import annotate_for_planner

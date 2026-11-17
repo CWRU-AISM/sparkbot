@@ -29,7 +29,6 @@ from spark_real.control.bt import BtRunnerMixin
 from spark_real.control.bt import DispatchMixin
 from spark_real.control.common import AbortMixin
 from spark_real.control.common import AbortRequested
-from spark_real.control.common import AbortRequested, ExecutionResult
 from spark_real.control.common import ExecutionResult
 from spark_real.control.common import FRANKA_FAMILIES, apply_franka_bounds
 from spark_real.control.common import TraceWriter
@@ -40,7 +39,7 @@ from spark_real.control.predicates import FAIL, PASS, UNVERIFIED, VerifyOutcome
 from spark_real.control.success_verifier import SuccessVerifier, VerifyConfig, scene_views
 from spark_real.control.trajectory import CartesianServo
 from spark_real.control.verify_replay import ReplayMixin
-from spark_real.control.verify_replay import _KEYPOINT_ACTIONS, RETRY_LIFT_M, RETRY_MIN_CLEAR_Z, _detection_fingerprint, _fail_has_evidence, _is_fresh, _keypoint_label, _replay_labels, llm_verify_enabled
+from spark_real.control.verify_replay import _fail_has_evidence, _keypoint_label, llm_verify_enabled
 from spark_real.grasp_depth_memory import GraspCalibration
 
 

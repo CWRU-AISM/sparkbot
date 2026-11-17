@@ -38,9 +38,8 @@ from datetime import datetime
 from pathlib import Path
 from scipy.spatial.transform import Rotation
 from typing import Any, Dict, List, Optional
-from typing import Callable, Optional
+from typing import Callable
 import functools
-import imageio.v3 as iio
 import json
 import logging
 import numpy as np

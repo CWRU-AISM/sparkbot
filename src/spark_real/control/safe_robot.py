@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Any, Dict, Optional
-from typing import List, Optional
+from typing import List
 import logging
 import numpy as np
 import re

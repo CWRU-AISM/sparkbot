@@ -8,17 +8,15 @@ import time
 
 from spark_real.calibration import CameraCalibration
 from spark_real.config import calibrations_dir
-from spark_real.config import calibrations_dir, family_block
+from spark_real.config import family_block
 from spark_real.config import output_root
 from spark_real.control.bimanual_executor import BimanualScoreExecutor
 from spark_real.control.bimanual_safe_robot import BaseFrames, BimanualSafeRobot, InterArmConfig
 from spark_real.control.executor import ScoreExecutor
 from spark_real.control.safe_robot import SafeRobot, SafetyConfig
-from spark_real.control.safe_robot import SafetyConfig
 from spark_real.perception.cameras import CameraEntry
 from spark_real.perception.cameras import PIPELINE_OPENED, build_camera_registry, camera_type, spec as camera_spec
 from spark_real.perception.cameras import assign_kinect_roles, registry_from_open_devices
-from spark_real.perception.cameras import build_camera_registry
 from spark_real.perception.kinect import AzureKinectCamera
 from spark_real.robots.factory import make_robot_driver
 

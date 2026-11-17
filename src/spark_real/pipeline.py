@@ -9,7 +9,6 @@ from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Dict
-from typing import Dict, List, Optional
 from typing import List, Optional
 import json
 import logging
@@ -38,11 +37,10 @@ from spark_real.perception_steps import CaptureMixin
 from spark_real.perception_steps import FusionMixin
 from spark_real.perception_steps import MergeMixin
 from spark_real.perception_steps import TaskPromptMixin
-from spark_real.perception_steps import _NULL_BACKENDS, _PROPOSER_OFF_LABEL, MAX_ON_TABLE_HEIGHT_M, PROPOSER_MODE_ALWAYS, PROPOSER_MODE_AUTO, PROPOSER_MODE_OFF, PROPOSER_MODES, normalize_proposer_mode
+from spark_real.perception_steps import _NULL_BACKENDS, _PROPOSER_OFF_LABEL, MAX_ON_TABLE_HEIGHT_M, PROPOSER_MODE_ALWAYS, PROPOSER_MODE_AUTO, PROPOSER_MODE_OFF, PROPOSER_MODES, normalize_proposer_mode  # noqa: F401  (imported from here by the routes)
 from spark_real.pipeline_init import BimanualInitMixin
 from spark_real.pipeline_init import InitMixin
 from spark_real.pipeline_init import PipelineConfig, TaskResult
-from spark_real.pipeline_init import TaskResult
 from spark_real.pipeline_plan import CACHE_PLAN_SOURCES
 from spark_real.pipeline_plan import ClosedLoopMixin
 from spark_real.pipeline_plan import ExecutionMixin

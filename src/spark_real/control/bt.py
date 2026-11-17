@@ -12,7 +12,7 @@ from spark_core import bt_grammar
 from spark_real.control import common as primitive_timeouts
 from spark_real.control import recovery as execution_recovery
 from spark_real.control.common import AbortRequested, ExecutionResult
-from spark_real.control.common import BUILTIN_PRIMITIVES, AbortRequested, ExecutionResult
+from spark_real.control.common import BUILTIN_PRIMITIVES
 from spark_real.control.trajectory import TrajectoryRecorder
 from spark_real.skills import registry as skill_registry
 

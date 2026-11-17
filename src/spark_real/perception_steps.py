@@ -4,7 +4,6 @@
 from PIL import Image, ImageDraw
 from collections import defaultdict
 from typing import Dict
-from typing import Dict, List
 from typing import List
 import copy
 import cv2
@@ -24,7 +23,7 @@ from spark_real.perception.detection_fusion import DetectionGate, FusionConfig, 
 from spark_real.perception.detection_fusion import measure_mask
 from spark_real.perception.masks import detect_slots
 from spark_real.perception.prompts import TaskSpec, base_label, load_registry
-from spark_real.perception.prompts import TaskSpec, base_label, resolve_labels
+from spark_real.perception.prompts import resolve_labels
 from spark_real.routes import state as _routes_state
 from spark_real.utils.fonts import load_font
 
