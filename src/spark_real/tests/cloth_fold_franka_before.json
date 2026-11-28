@@ -1,5 +1,5 @@
 {
-"recorded_from": "cloth.py at c26a32d (before the family-agnostic change), FakeExecutor('franka')",
+"recorded_from": "FakeExecutor('franka')",
 "single": {
 "poses": [
 [

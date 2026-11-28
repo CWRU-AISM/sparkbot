@@ -1,7 +1,6 @@
 """SPARK task planner: instruction + annotated views + detections -> a SPARK score (YAML behavior tree).
 
-The system prompt is the frozen text in prompts/system_<family>.txt that every reported number used,
-and validate_score checks node types against the frozen prompts/skill_names.txt. Backends: llm.py.
+The system prompt is the frozen text in prompts/system_<family>.txt, and validate_score checks node types against the frozen prompts/skill_names.txt. Backends: llm.py.
 """
 
 import functools

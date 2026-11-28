@@ -223,8 +223,7 @@ def test_ur10e_uses_its_own_gripper_numbers():
     assert all(m[3] is not None and m[3] <= 0.10 for m in ex.moves())  # every move has a slow speed
 
 
-# Recorded from cloth.py before the family-agnostic change (commit c26a32d) with
-# this fake: every commanded pose (x, y, z, rx, ry, rz), its velocity argument,
+# Reference trace of the Franka single-arm fold under this fake: every commanded pose (x, y, z, rx, ry, rz), its velocity argument,
 # and every jaw command.
 BEFORE = json.loads((Path(__file__).parent / "cloth_fold_franka_before.json").read_text() or "{}")
 FRANKA_SINGLE_PARAMS = {"corner_label": "left sleeve", "land_point": [0.45, -0.2, -0.02],

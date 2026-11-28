@@ -1,7 +1,6 @@
 """
 Regression tests for scripted-plan label binding (_scripted_plan pick /
-place selection), encoding the twin-bowl debug scenarios from
-docs/debug_journal_spatial_t0.md iterations 1-2.
+place selection), covering twin-bowl scenes.
 """
 from types import SimpleNamespace
 

@@ -1,5 +1,5 @@
 """
-Port step 4: attribution consult at the recovery seams.
+Attribution consult at the recovery seams.
 
 verification.attribution default-off preserves the legacy ladder;
 enabled, PERCEPTION skips the tier-1 in-place perturb (re-ground

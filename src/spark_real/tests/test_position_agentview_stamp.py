@@ -1,11 +1,10 @@
 """
-Same-source stamping in merge_detections (port step 1).
+Same-source stamping in merge_detections.
 
 The merged detection keeps the PRIMARY camera's own backprojection in
 position_agentview even after the sideview elevation win rewrites
 position_3d[2]; displacement gates read the same-source field so a 1-2 cm
 systematic cross-camera disagreement never reads as a phantom move.
-Defensive, not load-bearing (dyn journal it-6).
 """
 
 import numpy as np

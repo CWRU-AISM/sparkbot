@@ -225,11 +225,9 @@ def test_fusion_off_publishes_nothing(monkeypatch):
 
     The off-state is pinned via the env var rather than inherited from the
     shipped YAML. _fusion_settings() falls back to reading
-    configs/ur10e_default.yaml when no profile is loaded, so this test used to
-    pass only because that file happened to ship `enabled: false` -- flipping
-    the shipped default to true broke it. What is under test here is the
-    behaviour when the gate is off, not what the default happens to be; the
-    default is pinned separately in test_shipped_default_enables_fusion.
+    configs/ur10e_default.yaml when no profile is loaded. The test covers the
+    behaviour when the gate is off; the default is pinned separately in
+    test_shipped_default_enables_fusion.
     """
     monkeypatch.setenv("SPARK_DETECTION_FUSION", "0")
     sam3 = FakeSAM3(
@@ -623,7 +621,7 @@ def test_shipped_yaml_gates_the_proposer_to_competent_labels():
     ],
 )
 def test_plushie_abstains_on_the_live_path(monkeypatch, camera, conf, maskbox, boxes):
-    """THE HEADLINE. RF-DETR is not consulted about plushies, so its silence
+    """RF-DETR is not consulted about plushies, so its silence
     costs SAM3 nothing: fused == sam3, bit for bit."""
     dets, cfg = _live_fuse(monkeypatch, camera, [("plushie", conf, maskbox)], boxes)
     d = dets["plushie"]

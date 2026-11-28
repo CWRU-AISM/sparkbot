@@ -1,9 +1,9 @@
 """
-Port step 2: gated, held-suppressed re-detect adoption
+Gated, held-suppressed re-detect adoption
 (execution_recovery.sticky_adopt + the redetect_single / redetect_all
 wiring). Hardware-free: fake pipeline + fake executor.
 
-The invariant under test (dyn journal it-6): a fresh frame NEVER rewrites
+The invariant under test: a fresh frame NEVER rewrites
 detection_map except through an explicit, gated adoption -- held /
 ambiguous / out-of-gate / no-candidate frames leave the map UNTOUCHED.
 """

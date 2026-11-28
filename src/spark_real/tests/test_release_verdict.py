@@ -1,9 +1,8 @@
 """
-Port step 6: evidence-graded per-release verdict with verdict/binding
+Evidence-graded per-release verdict with verdict/binding
 separation (release_verdict.verify_placement + _release_verdict).
 
-Three verdict branches (ok / still_at_origin / abstain), and -- the it-4
-lesson -- the rebind to the nearest fresh instance at ANY distance fires
+Three verdict branches (ok / still_at_origin / abstain), and the rebind to the nearest fresh instance at ANY distance fires
 even when the verdict abstains.
 """
 
@@ -91,8 +90,8 @@ def test_still_at_origin_branch_sets_release_fail_evidence():
 
 def test_abstain_branch_still_rebinds_at_any_distance():
     # Neither near the release point nor the origin: verdict abstains,
-    # but the binding STILL follows the nearest fresh instance (it-4:
-    # gating the rebind on the verdict's evidence test took t2 6/15 -> 0/15).
+    # but the binding STILL follows the nearest fresh instance. Gating the
+    # rebind on the verdict's evidence test would leave it on a stale instance.
     ex, v = _run([_Det("plushie", [0.80, 0.90, -0.20])])
     assert v["verdict"] == "abstain"
     got = np.array(ex.detection_map["plushie"]["position_3d"])

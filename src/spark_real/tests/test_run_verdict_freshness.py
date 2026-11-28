@@ -5,7 +5,7 @@ pipeline_execution.execute(). If `reset_run_state` ran only there, the outcome
 read at the end of run_task would be whatever the LAST run left on the
 executor -- a dry run that moved nothing would report the earlier run's PASS as
 its own success, write
-`success: true` for /scores, and returned that run's verify evidence.
+`success: true` for /scores, and return that run's verify evidence.
 
 No robot, no camera: the pipeline surface run_task touches is faked.
 """

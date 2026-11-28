@@ -1,5 +1,5 @@
 """
-Port step 3: typed GraspOutcome attached to GraspVerdict via
+Typed GraspOutcome attached to GraspVerdict via
 _record_grasp_verdict, and the SECURED -> SLIP upgrade on a transport
 drop. Hardware-free (mixin exercised on a bare host object).
 """

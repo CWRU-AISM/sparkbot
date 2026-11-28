@@ -464,8 +464,8 @@ def test_emergency_stop_forces_a_fresh_socket_when_the_drivers_retry_fails():
 
 def test_disconnect_brakes_before_it_closes_the_socket():
     """server Ctrl-C -> pipeline.shutdown() -> robot.disconnect(). Closing the
-    socket does not stop a program already running on the controller, which is
-    the operator's "Ctrl-C made the arm just go high"."""
+    socket does not stop a program already running on the controller, so the
+    arm keeps moving unless it brakes first."""
     rig, q_target = moving_rig()
     q_at_stop = rig.q()[0]
 
