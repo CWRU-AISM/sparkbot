@@ -1,5 +1,6 @@
 """LLM behaviour-tree plan: the instruction plus detected 3D positions and the agentview image go to
-SPARKPlanner. A planner error fails the trial (returns None); it is never replaced by a scripted plan."""
+SPARKPlanner. A planner error fails the trial (returns None). An empty plan is replaced by the scripted plan,
+tagged __planner=scripted, unless SPARK_REQUIRE_PLANNER=1, where it fails the trial too."""
 from __future__ import annotations
 
 import logging
@@ -93,7 +94,8 @@ def plan_llm(instruction: str, labels: list, pick_hint: str = '', place_hint: st
              det_map: Optional[dict] = None, rgb_image=None, no_bddl_hints: bool = False,
              picks: Optional[list] = None, places: Optional[list] = None,
              pick_counts: Optional[list] = None) -> Optional[dict]:
-    """YAML BT from the planner. An empty plan falls back to the scripted plan; an error returns None."""
+    """YAML BT from the planner. An empty plan falls back to the scripted plan, tagged __planner=scripted
+    (None under SPARK_REQUIRE_PLANNER=1); an error returns None."""
     try:
         # The v2 prompt is written per robot; this simulator's arm is a Franka. Unset keeps the frozen prompt.
         planner = SPARKPlanner(robot_family='franka') if os.environ.get('SPARK_PROMPT') else SPARKPlanner()
@@ -122,8 +124,15 @@ def plan_llm(instruction: str, labels: list, pick_hint: str = '', place_hint: st
             log.info("llm usage %s", u)
         tree = score.get('tree', {})
         if _count_actions(tree) == 0:
-            return _scripted_plan(labels, pick_hint, place_hint, instruction,
-                                  picks=picks, places=places, det_map=det_map)
+            if os.environ.get('SPARK_REQUIRE_PLANNER') == '1':
+                log.error("planner returned an empty plan, trial fails (SPARK_REQUIRE_PLANNER=1)")
+                return None
+            log.warning("planner returned an empty plan, using the scripted plan")
+            fallback = _scripted_plan(labels, pick_hint, place_hint, instruction,
+                                      picks=picks, places=places, det_map=det_map)
+            if isinstance(fallback, dict):
+                fallback['__planner'] = 'scripted'
+            return fallback
         raw_yaml = yaml.safe_dump(score, sort_keys=False)
         score.setdefault('__raw_yaml', raw_yaml)
         score.setdefault('__planner', f"{planner.llm_backend}:{planner.model}")
