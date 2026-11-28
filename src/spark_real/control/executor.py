@@ -323,7 +323,7 @@ class ScoreExecutorCore(AbortMixin, BtRunnerMixin, DispatchMixin):
             )
         except Exception as exc:
             logger.warning(
-                "Could not load primitive timeouts (%s); using paper defaults", exc
+                "Could not load primitive timeouts (%s); using defaults", exc
             )
             self._primitive_timeouts = primitive_timeouts.default_timeouts()
             self._primitive_timeouts["default"] = primitive_timeouts.DEFAULT_TIMEOUT_S

@@ -221,7 +221,7 @@ class _GripStub(GraspMixin):
 
 @pytest.mark.parametrize("gobj", [True, False])
 def test_grip_intact_costs_exactly_one_publish(gobj):
-    """gObj and jaw position share ONE publish; it used to be up to three."""
+    """gObj and jaw position share ONE publish."""
     s = _GripStub(gobj)
     s._grip_intact()
     assert s.publishes == 1
@@ -286,7 +286,7 @@ def _descend(stop_z):
 
 
 def test_servo_gives_up_on_an_unreachable_target():
-    """4 mm of unreachability used to cost 15.01 s of continuous speedl."""
+    """4 mm of unreachability must not cost 15 s of continuous speedl."""
     ok, elapsed, ticks, servo = _descend(0.134)
     assert ok is False
     assert servo.last_exit == "stalled"

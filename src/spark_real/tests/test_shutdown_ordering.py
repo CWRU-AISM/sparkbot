@@ -12,8 +12,8 @@ is
             -> close the RealSense
               -> disconnect the robot
 
-Nothing used to stop the per-camera VideoRecorder threads. pipeline.shutdown()
-went straight to closing cameras, so a SIGTERM during a recorded task left
+The per-camera VideoRecorder threads must stop first. If pipeline.shutdown()
+went straight to closing cameras, a SIGTERM during a recorded task would leave
 three threads polling streaming.capture_single_camera at 10 Hz across every
 close below them -- and the mp4s were never written either, because stop() is
 the only thing that encodes the file.
@@ -157,8 +157,8 @@ def _stuck_recorder(tmp_path, blocker):
 
 def test_stop_does_not_iterate_a_buffer_a_live_thread_is_appending_to(tmp_path):
     """
-    _encode used to do list(self._frames) on a deque the loop was still
-    appending to. The encode is handed a detached snapshot instead, and the
+    _encode must not do list(self._frames) on a deque the loop is still
+    appending to. The encode is handed a detached snapshot, and the
     zombie loop gets a fresh deque to append into.
     """
     blocker = threading.Event()

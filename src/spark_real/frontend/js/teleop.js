@@ -283,12 +283,10 @@ function teleopTick(){
   //   CartesianVelocityMotion keeps re-planning to the live target).
   //   POST ONCE on the moving->stopped transition (sends an explicit
   //   zero so the EMA decays + franky halts).
-  //   Do NOT post when idle. Earlier we tried "always POST while
-  //   teleopActive" to fix a "won't stop" bug, but that hammered
-  //   franky with thousands of zero-velocity commands per session,
-  //   eventually corrupting its internal state and triggering a
-  //   C++ `terminate called without an active exception` crash that
-  //   takes the whole server down.
+  //   Do NOT post when idle: thousands of zero-velocity commands per
+  //   session corrupt franky's internal state and end in a C++
+  //   `terminate called without an active exception` crash that takes
+  //   the whole server down.
   const moving = vel.some(v=>Math.abs(v) > 1e-4);
   if(moving){
     api('POST','/api/velocity',{vx:vel[0],vy:vel[1],vz:vel[2],wrx:vel[3],wry:vel[4],wrz:vel[5],duration:0.05}).catch(()=>{});

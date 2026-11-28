@@ -310,8 +310,8 @@ def test_container_obb_from_minor_axis():
 def test_container_with_no_measured_extent_abstains():
     """An unmeasured container has no extent, and must not be given one.
 
-    This used to fabricate an isotropic 10cm radius, so anything within 8cm of
-    the centroid passed with mode "3d" -- decisive enough to carry a fused pass
+    A fabricated isotropic 10cm radius would pass anything within 8cm of the
+    centroid with mode "3d" -- decisive enough to carry a fused pass
     by itself, whatever the container's real size.
     """
     bare = det("bowl", (-0.9, 0.0, TRAY_Z))
@@ -494,7 +494,7 @@ def test_absent_never_passes_from_a_non_detection():
     """A missed detection is absence of evidence -- it must not score success.
 
     It must also not be mode ``3d``: fusion demands one 3d PASS vote before a
-    fused pass, so a passing `absent` used to launder a 2D-only result.
+    fused pass, so a passing `absent` would launder a 2D-only result.
     """
     got = vote_of(Predicate("absent", {"obj": "fork"}), [tray()])
     assert got.vote == ABSTAIN

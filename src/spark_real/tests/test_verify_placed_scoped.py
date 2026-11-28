@@ -1,11 +1,10 @@
 """``verify_placed`` is a condition LEAF, so its cost is part of its contract.
 
-The rig, 2026-08-18: the leaf took a fresh capture off every camera, ran a SAM3
-pass per label per camera with the fusion gate's reprompts on top, merged
-across cameras, and 54 seconds later reported ``abstain [none] 'plushie'
-unbound`` -- because the merge had deduped the plushie against the bowl it was
-sitting in. The primitive budget is 8 seconds, so the watchdog aborted the run
-at 10:49:15, fourteen seconds before the operator could.
+Unscoped, the leaf takes a fresh capture off every camera, runs a SAM3 pass per
+label per camera with the fusion gate's reprompts on top, merges across
+cameras, and 54 seconds later can report ``abstain [none] 'plushie' unbound``
+-- the merge dedupes the plushie against the bowl it sits in. With an 8 second
+primitive budget the watchdog aborts the run first.
 
 These tests count what the leaf ASKS FOR and assert what it still catches.
 """

@@ -89,7 +89,7 @@ def test_the_old_predicate_really_is_a_false_negative():
     ex = _executor(FakeGripper(jaw=180.0, obj=True))
     ex.robot.open_gripper()
     assert ex.robot.jaw == 0.0
-    assert ex._grip_intact() is True  # <- what held_after used to read
+    assert ex._grip_intact() is True  # <- what a held_after read would see
 
 
 def test_a_successful_release_passes_the_gate():
@@ -186,7 +186,7 @@ def test_an_unreadable_jaw_register_abstains_rather_than_guessing():
 
 def test_collect_gates_never_re_derives_the_release_verdict():
     """A stored witness must not be re-scored from held_after by a second
-    reader; that is where the false negative used to come back."""
+    reader; that would bring the false negative back."""
     ex = _executor(FakeGripper(jaw=180.0, obj=True, open_to=0.0))
     _release(ex)
     success_verifier._gates(ex).pop("release")

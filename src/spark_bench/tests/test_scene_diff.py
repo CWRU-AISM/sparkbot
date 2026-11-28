@@ -235,7 +235,7 @@ def test_is_self_occluded_rule():
     # EE 20cm away in XY: not occluded (free view).
     assert not is_self_occluded(bowl, _p(0.20, 0.0, 0.96))
     # EE at rim-pinch depth (3cm BELOW the detected top surface) still
-    # blocks the camera - it-3b regression: this must count as occluded.
+    # blocks the camera: this must count as occluded.
     assert is_self_occluded(bowl, _p(0.003, 0.025, 0.91))
     # EE far below the object: camera not blocked from above.
     assert not is_self_occluded(bowl, _p(0.01, 0.0, 0.80))

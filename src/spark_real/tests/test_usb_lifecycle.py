@@ -468,8 +468,8 @@ def test_legacy_no_reset_still_wins_over_the_arm_flag(monkeypatch):
 def test_capture_loop_device_restart_is_off_by_default(monkeypatch):
     """
     The bounded stop/start in _capture_loop re-runs SET_INTERFACE bandwidth
-    negotiation while the OTHER Kinect's isochronous reservation is live. It
-    used to fire unattended after 40 consecutive failures.
+    negotiation while the OTHER Kinect's isochronous reservation is live, so it
+    must not fire unattended after 40 consecutive failures.
     """
     monkeypatch.delenv("SPARK_NO_USB_RESET", raising=False)
     monkeypatch.delenv("SPARK_ALLOW_USB_RESET", raising=False)

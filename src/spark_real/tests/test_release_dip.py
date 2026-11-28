@@ -7,13 +7,12 @@ adding 38-43 deg to reach 52-64 deg from vertical AT RIM HEIGHT, the yaw is
 unchanged by the dip (<=4 deg), the tilt ramps over ~2.5-3s at z=0.11-0.21m,
 and the jaws open motionless 0.5-1.5s after max tilt.
 
-The machine constraints the port must respect (measured 2026-08-20):
+The machine constraints the port must respect (measured on the rig):
 
   * MAX_POS_PITCH_RAD = 40 deg is a PHYSICAL clearance limit (wrist-mounted
     RealSense) -- deep dips must not raise it;
-  * the at-release 180 wrist flip that used to buy the 90 deg negative
-    budget was removed at 13:03 after a near-360 wrist spin blew the 20s
-    release budget -- it must not come back;
+  * there is no at-release 180 wrist flip to buy the 90 deg negative budget:
+    a near-360 wrist spin blows the 20s release budget;
   * so the ONLY route to a 52-64 deg dip is choosing the place-approach YAW,
     before the transport arrives, so the dip falls on the negative-pitch
     side -- folded into the approach orientation, zero extra motion.
@@ -190,8 +189,8 @@ def test_deep_dip_commands_matching_tilt_from_vertical():
 
 
 def test_the_46deg_regression_is_fixed_on_the_negative_side():
-    """2026-08-20: Gemini asked 46 deg, the clamp gave 40. With the dip on the
-    negative side the same request now commands the full 46."""
+    """A 46 deg request is clamped to 40 on the positive side. With the dip on
+    the negative side it commands the full 46."""
     ex = make_executor(NEG_SIDE)
     release(ex, 0.803)  # 46 deg
     assert abs(tool_z_tilt_deg(ex.linear_moves[0][1]) - 46.0) < 0.5

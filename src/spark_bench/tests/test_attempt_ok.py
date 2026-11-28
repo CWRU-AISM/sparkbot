@@ -22,7 +22,7 @@ def test_attempt_ok_uses_robot_evidence(monkeypatch):
 
 
 def test_oracle_retry_reads_only_the_attempt_check(monkeypatch):
-    """SPARK_ORACLE_RETRY=1 (Table 1 protocol): the retry decision reads the predicate; other reads stay gated."""
+    """SPARK_ORACLE_RETRY=1: the retry decision reads the predicate; other reads stay gated."""
     monkeypatch.setenv('SPARK_NO_ORACLE', '1')
     monkeypatch.setenv('SPARK_ORACLE_RETRY', '1')
 

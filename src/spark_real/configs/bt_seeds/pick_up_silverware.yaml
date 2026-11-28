@@ -1,4 +1,4 @@
-# Task 8 of the demo set: "pick up the silverware".
+# Seed tree for "pick up the silverware".
 instruction: "pick up the silverware"
 aliases:
   - "pick up all the silverware and place it in the tray"
@@ -10,12 +10,6 @@ objects: ["silverware 1", "silverware 2", "tray"]
 priority: 10
 promote: true
 verified: true
-provenance: >-
-  Captured verbatim from live-run library entry f1475b966209
-  ("pick up all the silverware and place it in the tray", success=1
-  fail=0), the two-item variant. The three-item variant e91b06c1c664
-  (success=2 fail=0) is the same tree with a third pick and slot_idx 2;
-  see the note below on which to use.
 notes: >-
   This tree is staged for TWO utensils. A scene with three needs the
   three-item variant, and a scene with one leaves the second pick to fail

@@ -107,9 +107,8 @@ function showDets(dets){
       +`<span class="det-conf">${Math.round(d.confidence*100)}%</span>`
       +(d.camera?`<span class="det-pos">${d.camera}</span>`:'')
       +(pos?`<span class="det-pos">[${pos}]</span>`:'')
-      // Discard control on the chip itself. One bad detection used to force a
-      // full re-detect, which threw away every good one along with it -- and
-      // now that click/box/text accumulate, pruning is the other half of that.
+      // Discard control on the chip itself: dropping one bad detection keeps
+      // the good ones that click/box/text detection accumulated.
       +`<span class="det-x" title="Discard this detection" role="button">&#128465;</span>`;
     el.addEventListener('mouseenter',()=>highlightDet(i));
     el.addEventListener('mouseleave',clearHighlight);

@@ -229,9 +229,8 @@ def handle_push_object(executor, params: dict) -> None:
     cur_obj = obj_pos.copy()
     if target_label and any(k in src_label.lower() for k in ('plate', 'dish', 'tray')):
         # Open, flat item: drag it from INSIDE. Fingertips go down at its centre just above the floor and
-        # move toward the aim; the far inner rim catches them. Pushing from behind needed clear table
-        # there, and on LIBERO goal task 5 the behind-spot is the bowl (the descent stalled 18 cm up and
-        # the sweep missed the plate; an earlier slide-in plowed the bowl into the wine bottle).
+        # move toward the aim; the far inner rim catches them. Pushing from behind needs clear table
+        # behind the item, which a neighbouring object can occupy.
         rem = aim_xy - obj_pos[:2]
         rem_n = float(np.linalg.norm(rem))
         if rem_n > 0.02:
@@ -278,7 +277,7 @@ def handle_push_object(executor, params: dict) -> None:
         behind[2] = z_contact
         # Approach.  Attempt 0: descend at the trial-start staging XY, then
         # slide in horizontally at contact height (glides under overhangs
-        # that stall vertical descents).  Depth-clearance staging regressed:
+        # that stall vertical descents).  Depth-clearance staging is not used:
         # cluttered swap layouts leave no reliably-clear staging spot.
         # Attempts >= 1: the object has vacated the clutter pocket and sits
         # on open table; a slide-in from the start XY would plow straight

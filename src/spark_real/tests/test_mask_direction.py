@@ -1,10 +1,9 @@
 # Directed mask geometry: heavy_end_sign + best_fit_rotation.
 #
-# Background (measured 2026-08-20): "place the screwdriver in its slot" seated
-# the tool 180 deg off whenever the operator had not pre-aligned it -- axes
-# parallel, tip at the wrong end. The place resolves a LINE (PCA axis, mod pi);
-# these two functions supply the missing directed half, and both were imported
-# in five places without ever having been implemented. These tests pin the
+# Background: without a direction, "place the screwdriver in its slot" seats
+# the tool 180 deg off unless the operator pre-aligns it -- axes parallel, tip
+# at the wrong end. The place resolves a LINE (PCA axis, mod pi); these two
+# functions supply the directed half. These tests pin the
 # conventions the executors rely on:
 #   - heavy_end_sign: +1 means the fat end lies toward +(cos a, sin a), image
 #     coords; 0.0 is an abstention and must be common for symmetric shapes.
@@ -69,7 +68,7 @@ def _heavy_dir(mask):
 
 @pytest.mark.parametrize("deg", [7.0, 90.0, -14.0, 33.0, 141.0, -100.0])
 def test_heavy_end_sign_points_at_the_handle(deg):
-    # 7 and 90 deg are the axes of the 2026-08-20 10:56 failing run.
+    # 7 and 90 deg are axes measured on the rig.
     m, true_dir = _screwdriver(np.deg2rad(deg))
     _, d = _heavy_dir(m)
     assert d is not None, "screwdriver silhouette must be decidable"
@@ -108,8 +107,7 @@ def test_bare_handle_abstains():
 
 def test_detached_fragment_never_flips_the_sign():
     # Largest-component + axis-agreement hardening: a satellite blob may force
-    # an abstention, never a confidently wrong direction (2026-08-20: 10/200
-    # wrong before the axis-agreement gate, 0/200 after).
+    # an abstention, never a confidently wrong direction.
     rng = np.random.default_rng(123)
     wrong = 0
     for _ in range(60):

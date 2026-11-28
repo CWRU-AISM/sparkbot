@@ -292,10 +292,9 @@ class URConnectionMixin:
         Safely disconnect from robot.
 
         Brakes FIRST. Closing the URScript socket does not stop a program that
-        is already running on the controller, so a teardown mid-move (server
-        Ctrl-C -> pipeline.shutdown -> disconnect) used to leave the arm
-        running to its target with nobody left to stop it -- the operator's
-        "Ctrl-C made the arm just go high".
+        is already running on the controller, so without the brake a teardown
+        mid-move (server Ctrl-C -> pipeline.shutdown -> disconnect) would leave
+        the arm running to its target with nobody left to stop it.
         """
         if self._connected:
             self.brake()
@@ -861,14 +860,11 @@ class URMotionMixin:
         """
         Emergency stop: decelerate to zero velocity.
 
-        This used to be ``rtde_c.stopJ(2.0)``, which CANNOT stop this rig.
-        stopJ writes an RTDE input register that ur_rtde's control script
-        polls, and every motion here goes through _send_script, which
-        deliberately stops that control script (see _send_script). No control
-        script, nobody reads the register: a silent no-op that satisfied every
-        best-effort stop loop in the codebase while the arm ran on to its
-        target. The brake is URScript on the primary socket; the arm actually
-        decelerates. Kept as ``stop`` because SafeRobot.stop_motion and several
+        ``rtde_c.stopJ(2.0)`` cannot stop this rig: stopJ writes an RTDE input
+        register that ur_rtde's control script polls, and every motion here
+        goes through _send_script, which stops that control script (see
+        _send_script), so nothing reads the register. The brake is URScript on
+        the primary socket, so the arm decelerates. Kept as ``stop`` because SafeRobot.stop_motion and several
         route handlers look this name up by getattr.
         """
         return self.brake()

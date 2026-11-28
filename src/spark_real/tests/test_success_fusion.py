@@ -575,10 +575,10 @@ def silverware_dets(positions, names=("fork 1", "fork 2", "fork 3"), cameras=("b
     return out
 
 
-def legacy_fuse(dets, predicates, held=False):
-    """The PRE-FIX binding, reproduced verbatim: one map per camera keyed by
-    detection label, most-confident-wins, and a predicate label looked up by
-    name. This is what produced the false pass."""
+def instance_number_fuse(dets, predicates, held=False):
+    """Binding by instance number: one map per camera keyed by detection label,
+    most-confident-wins, and a predicate label looked up by name. This binding
+    gives the false pass."""
     per_cam = {}
     for d in dets:
         m = per_cam.setdefault(d.camera, LabelResolvingDetectionMap())
@@ -602,7 +602,7 @@ def silverware_verdict(positions, names=("fork 1", "fork 2", "fork 3"), **kw):
 
 
 def test_silverware_false_pass_is_the_blocker(capsys):
-    """THE bug: predicate about the fork 35cm outside; a fork sits in the tray.
+    """The predicate is about the fork 35cm outside; a fork sits in the tray.
 
     SAM3 renumbers by position, so the verify-time "fork 1" is the one in the
     tray -- a different physical object than the tree manipulated.
@@ -610,7 +610,7 @@ def test_silverware_false_pass_is_the_blocker(capsys):
     positions = [IN_TRAY_LEFT, BESIDE_TRAY, ON_TABLE_FAR]
     dets = silverware_dets(positions)
 
-    legacy = legacy_fuse(dets, [INSIDE_FORK1])
+    legacy = instance_number_fuse(dets, [INSIDE_FORK1])
     out = silverware_verdict(positions)
 
     with capsys.disabled():
@@ -618,10 +618,10 @@ def test_silverware_false_pass_is_the_blocker(capsys):
         print(f"    plan-time  fork 1 @ {PICK_FROM} (picked)")
         print(f"    verify     'fork 1' @ {IN_TRAY_LEFT} (a DIFFERENT fork, in the tray)")
         print(f"               manipulated fork @ {BESIDE_TRAY} (35cm beyond the rim)")
-        print(f"    pre-fix  (bind by instance number) -> {legacy}")
-        print(f"    post-fix (bind by geometry)        -> {out.status}: {out.reason}")
+        print(f"    bind by instance number -> {legacy}")
+        print(f"    bind by geometry        -> {out.status}: {out.reason}")
 
-    assert legacy == PASS, "pre-fix contrast: the old binding really did pass this"
+    assert legacy == PASS, "contrast: binding by instance number passes this"
     assert out.status != PASS
     assert out.status == FAIL
 
@@ -715,9 +715,9 @@ def test_static_container_binds_by_position_not_by_number():
 
 
 def test_identity_confusion_matrix(capsys):
-    """Confusion matrix over the multi-instance cases, pre-fix vs post-fix."""
+    """Confusion matrix over the multi-instance cases, instance-number vs geometry binding."""
     cases = [
-        # name, verify-time positions, expected post-fix status
+        # name, verify-time positions, expected geometry-binding status
         ("manipulated_35cm_outside", [IN_TRAY_LEFT, BESIDE_TRAY, ON_TABLE_FAR], FAIL),
         ("manipulated_placed_in_tray", [IN_TRAY_LEFT, IN_TRAY_RIGHT, ON_TABLE_FAR], PASS),
         ("manipulated_beside_rim", [IN_TRAY_LEFT, (-0.90, 0.13, TABLE_Z), ON_TABLE_FAR], FAIL),
@@ -730,7 +730,7 @@ def test_identity_confusion_matrix(capsys):
         for perm in itertools.permutations(range(3)):
             names = tuple(f"fork {i + 1}" for i in perm)
             got = silverware_verdict(positions, names=names).status
-            legacy = legacy_fuse(silverware_dets(positions, names=names), [INSIDE_FORK1])
+            legacy = instance_number_fuse(silverware_dets(positions, names=names), [INSIDE_FORK1])
             matrix[expected][got] += 1
             rows.append((name, names, expected, got, legacy))
             if got != expected:
@@ -751,7 +751,7 @@ def test_identity_confusion_matrix(capsys):
             seen.add(name)
             post = {r[3] for r in rows if r[0] == name}
             pre = {r[4] for r in rows if r[0] == name}
-            print(f"    {name:34} pre-fix={sorted(pre)}  post-fix={sorted(post)}  want={expected}")
+            print(f"    {name:34} by_number={sorted(pre)}  by_geometry={sorted(post)}  want={expected}")
         for w in wrong:
             print(f"    MISMATCH {w}")
     assert not wrong
@@ -779,8 +779,8 @@ def test_single_instance_beside_tray_still_fails(capsys):
 
 
 def test_absent_miss_cannot_launder_a_2d_pass():
-    """`absent` used to return a 3d PASS on a non-detection, which satisfied
-    fusion's "one 3d pass" rule and promoted a 2D-only result to pass."""
+    """`absent` must not return a 3d PASS on a non-detection: that would satisfy
+    fusion's "one 3d pass" rule and promote a 2D-only result to pass."""
     obj_mask = np.zeros((40, 40), bool)
     obj_mask[10:20, 10:20] = True
     cont_mask = np.zeros((40, 40), bool)
@@ -857,7 +857,7 @@ def test_ambiguous_predicate_label_cannot_pass(obj):
 
     The tree picked `fork 2` and left it 45cm outside the tray. `fork 1` was
     never touched and is sitting IN the tray. A predicate naming the base label
-    (or any absent instance number) used to collapse onto `fork 1`, take the
+    (or any absent instance number) must not collapse onto `fork 1`, take the
     static branch, and fuse to a 3D pass on the wrong physical fork.
     """
     plan = LabelResolvingDetectionMap()

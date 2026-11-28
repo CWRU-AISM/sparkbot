@@ -1,9 +1,10 @@
 """A run must report ITS OWN verdict, never the previous run's.
 
-`reset_run_state` used to live only in pipeline_execution.execute(). A dry run,
-a no-robot run and a capture failure all skip execute(), so the outcome read at
-the end of run_task was whatever the LAST run left on the executor -- a dry run
-that moved nothing reported the earlier run's PASS as its own success, wrote
+A dry run, a no-robot run and a capture failure all skip
+pipeline_execution.execute(). If `reset_run_state` ran only there, the outcome
+read at the end of run_task would be whatever the LAST run left on the
+executor -- a dry run that moved nothing would report the earlier run's PASS as
+its own success, write
 `success: true` for /scores, and returned that run's verify evidence.
 
 No robot, no camera: the pipeline surface run_task touches is faked.

@@ -1,4 +1,4 @@
-"""FairConfig field contract (critic C17): exactly the fields the headline runner, the no-LLM smoke path and
+"""FairConfig field contract: exactly the fields the LIBERO-PRO runner, the no-LLM smoke path and
 the LIBERO-Dyn arms (DynConfig subclasses FairConfig) read."""
 import dataclasses
 

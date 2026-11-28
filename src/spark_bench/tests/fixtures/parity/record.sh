@@ -1,17 +1,14 @@
 #!/bin/bash
-# Refactor parity record (OPEN_SOURCE_PLAN 6.2 steps 1-2). Run from a repo root in the protocol env, then
-# compare each <out_dir>/<part>/summary.json with base_0fd07d2/<part>.json (summarize.py --compare). The
-# committed baseline is reconcile-jul07 0fd07d2 on one RTX 4090 (openvla_env); WP0 b09be75 matched it
-# exactly. A part with a CUDA out-of-memory error in its trial records is invalid: rerun it.
-# The fixture env had opencv 4.12; with the pinned opencv 5.0 the wrist-verify crop-grid images
-# (cv2.resize, cv2.putText) differ, so the requests part shows 5 image diffs (requests 1, 4, 8, 13, 16)
-# there. Compare code versions in one env.
+# Refactor parity record. Run from a repo root in the protocol env, then compare each
+# <out_dir>/<part>/summary.json with baseline/<part>.json (summarize.py --compare). The committed baseline
+# was recorded on one RTX 4090. A part with a CUDA out-of-memory error in its trial records is invalid:
+# rerun it. The wrist-verify crop-grid images depend on the opencv version, so compare code versions in
+# one env.
 #   bash src/spark_bench/tests/fixtures/parity/record.sh <out_dir> <part>
 # part: nollm_a | nollm_b (object/position tasks 0-4 | 5-9, 3 trials, scripted plan, no LLM)
 #       requests (object/position tasks 0-4, 1 trial, headline flags, fake LLM recording every request)
-# RUNNER: python module of the LIBERO-PRO runner (it moved in WP0).
-# sam3 must be importable (pip install -e of the pinned checkout, or its root on PYTHONPATH); since WP1
-# spark_core.sam3 no longer adds a checkout to sys.path.
+# RUNNER: python module of the LIBERO-PRO runner.
+# sam3 must be importable (pip install -e of the pinned checkout, or its root on PYTHONPATH).
 set -eu
 OUT=$1; PART=$2
 RUNNER=${RUNNER:-spark_bench.run_libero_pro}

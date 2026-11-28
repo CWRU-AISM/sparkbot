@@ -198,11 +198,7 @@ INSTRUCTION = "pick up the plushie and place it in the bowl"
 
 
 def test_detect_route_calls_detect_for_task():
-    """
-    Guard on the seam. ``/api/detect`` calling detect()+merge_detections()
-    directly is precisely how the escalation went missing on the live run;
-    a second copy of the ladder would also fail this on review.
-    """
+    """Guard: /api/detect must route through the shared ladder."""
     src = inspect.getsource(detection_routes.detect_objects)
     assert "detect_for_task" in src, (
         "/api/detect no longer routes registered tasks through "

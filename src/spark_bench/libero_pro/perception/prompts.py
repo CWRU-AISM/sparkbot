@@ -59,8 +59,7 @@ def _adaptive_variants(rgb: np.ndarray, instruction: str, cfg,
             "{\"concept1\": [\"phrase1\", \"phrase2\", ...], ...}"
         )
         try:
-            # same model as the planner (SPARK_GEMINI_MODEL, else the planner default): the preview
-            # model this used to pin drifts between weeks and stopped naming objects distinctly
+            # same model as the planner (SPARK_GEMINI_MODEL, else the planner default)
             txt = planner.generate(variants_prompt, tag='adaptive_variants',
                                    temperature=0, json_only=True).strip()
             if '```' in txt:

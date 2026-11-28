@@ -1,6 +1,6 @@
 """The grasp branch must be chosen knowing where the object is going.
 
-Pins the 2026-08-21 14:15 run exactly: two equivalent grasp yaws (+84.9 /
+Pins a measured rig case exactly: two equivalent grasp yaws (+84.9 /
 -95.1 deg), shape-fit rotation -81.0 deg, wrist limit +-100 deg. Least-travel
 took -95.1 for 0.2 deg less travel; the place then needed -176.1 deg, which is
 unreachable, so it seated the screwdriver end-for-end after a 180 deg swing the

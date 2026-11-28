@@ -1,7 +1,7 @@
 #!/bin/bash
 # Re-run the LIBERO-Displace numbers (no planner in the loop).
 # Usage: bash scripts/repro_dyn.sh displace <arm> [out_root]      (out_root default results/dyn)
-#   displace <arm>        N10-N12, LIBERO-Dyn: fixed scripted plan, object displaced 0/2/5/10 cm mid-episode, 3 object
+#   displace <arm>        LIBERO-Dyn: fixed scripted plan, object displaced 0/2/5/10 cm mid-episode, 3 object
 #                         tasks x 3 phases x 5 initial states. Arms (scripts/run_item.sh): on|off slide with
 #                         the per-attempt success check; onec_st|off_st slide, strict; onec_st_inst|off_st_inst
 #                         one-step displacement, strict. dyn.metrics groups displace runs only by adapt vs off,

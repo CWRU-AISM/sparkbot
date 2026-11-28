@@ -393,10 +393,9 @@ def test_canon_label_folds_variants():
 def test_unverified_mints_a_countable_row_that_is_not_servable(lib):
     """An abstaining verifier must leave a trace without warming the cache.
 
-    note_unverified used to bump only entries that already existed by hash,
-    but an LLM-planned run has no hash yet -- so a task the verifier never
-    resolves minted nothing, was re-planned by the LLM next run, abstained
-    again, and stayed invisible forever.
+    An LLM-planned run has no hash yet, so bumping only entries that already
+    exist by hash would leave a task the verifier never resolves invisible:
+    re-planned by the LLM each run, abstaining each time.
     """
     score = _tree("knife handle", "tray")
     for i in range(3):

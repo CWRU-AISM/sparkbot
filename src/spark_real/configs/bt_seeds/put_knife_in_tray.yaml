@@ -1,4 +1,4 @@
-# Task 1 of the human-parity demo set: "put the knife in the tray".
+# Seed tree for "put the knife in the tray".
 #
 # Grasp label is "knife handle", NOT "knife": the bare noun grounds on the
 # blade. Same convention for spoon/fork.
@@ -12,12 +12,6 @@ objects: ["knife handle", "tray"]
 priority: 10
 promote: true
 verified: true
-provenance: >-
-  Merged from two live-run library entries: 69c7e9bd9532
-  ("put the utensils in the tray", success=1) supplied the knife-handle
-  grasp (force 50, target_width 0.01) and 0b20251e4902
-  ("pick up knife and place it in the tray", success=1) supplied the
-  tray drop-off via move_to_keypoint + release.
 notes: >-
   Drop-off is a plain move_to_keypoint on the tray centroid rather than
   place_in_slot, because the human episodes for this task use a single

@@ -109,9 +109,8 @@ function _showApprovalModal(d){
       <div id="det-tooltip" style="position:fixed;display:none;background:#111;color:#fff;padding:8px 12px;border-radius:6px;border:1px solid #4af;font-size:13px;pointer-events:none;z-index:10001;white-space:nowrap;font-family:monospace"></div>
     </div>
     <div style="color:#aaa;font-size:13px;margin:10px 0">${d.detections.length} detections: ${d.prompts.join(', ')}</div>
-    <!-- One row per detection with a discard control. A single bad detection
-         used to force a full re-detect, which threw away every good one with
-         it; dropping one is the cheap correction. -->
+    <!-- One row per detection with a discard control: dropping one bad
+         detection keeps the good ones without a full re-detect. -->
     <div id="det-rows" style="display:flex;flex-direction:column;gap:3px;margin-bottom:8px;max-height:22vh;overflow-y:auto;width:min(90vw,620px)"></div>
     <div style="display:flex;align-items:center;gap:8px;color:#aaa;font-size:13px;margin-bottom:4px">
       <span id="plan-source-tag" style="color:#666;font-family:monospace"></span>

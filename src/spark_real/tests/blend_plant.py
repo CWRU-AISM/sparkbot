@@ -1,7 +1,7 @@
 """Accel-limited UR10e plant for offline motion timing (no hardware).
 
-Same idea as the ``_Plant`` in test_motion_jitter.py that a prior agent used to
-measure the servo stall exit, scaled up: this one holds the ground truth for a
+Same idea as the ``_Plant`` in test_motion_jitter.py, which measures the servo
+stall exit, scaled up: this one holds the ground truth for a
 6-DOF arm and is driven by the ACTUAL URScript this codebase emits over
 ``_send_script``, so the executor under test is unmodified.
 
@@ -104,7 +104,7 @@ class UrPlant:
     # Synchronous cost of getting a gripper / register-publish program onto the
     # controller: the 11.8 kB URCap header has to be uploaded and compiled. The
     # jaw TRAVEL it starts is asynchronous (see the jaw model below), so this is
-    # upload only -- it used to be 0.30 s standing in for both.
+    # upload only.
     GRIPPER_SCRIPT_S = 0.05
     # UR10eDriver.close_gripper / open_gripper each sleep this after the send
     # (ur10e_driver.py ~867 / ~934). Modelled here because the executor's settle

@@ -238,13 +238,12 @@ def test_the_release_never_puts_the_object_below_the_interior_floor():
 def test_the_jaws_never_descend_below_the_rim_plane():
     """The invariant this test is named for: the TCP never crosses the rim.
 
-    It used to assert the stronger `rim + MIN_TCP_ABOVE_RIM_M`, which is a
+    It does not assert the stronger `rim + MIN_TCP_ABOVE_RIM_M`, which is a
     fixed 2 cm MARGIN on top of that invariant rather than the invariant
     itself. That margin makes a recess shallower than 2 cm unreachable by
-    construction: measured 2026-08-19 on a 1.7 cm foam cutout, seating the
-    tool needed a TCP 6.4 mm above the rim -- safely outside the container --
-    and the margin held the release 13.6 mm higher still, so the tool was
-    dropped from above every time.
+    construction: on a 1.7 cm foam cutout, seating the tool needs a TCP
+    6.4 mm above the rim -- safely outside the container -- and the margin
+    would hold the release 13.6 mm higher still.
 
     So the guard is now derived (release_height, PART 3): a container deeper
     than the margin keeps the full 2 cm, and a shallower one keeps only as
@@ -435,7 +434,7 @@ def test_a_pick_is_untouched():
     assert seen["target"][2] == pytest.approx(BOWL_CENTROID_Z)
 
 
-# 5. the release give-back (port step 5, sim it-10 bug class)
+# 5. the release give-back
 #
 # The static grasp_z_offset assumed the TCP closed at perceived_top +
 # GRIPPER_OPEN_Z_OFFSET; the real grasp descends further (grasp depth,

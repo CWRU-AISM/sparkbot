@@ -1,6 +1,6 @@
 """Closed-loop retry: a verified failure must be CORRECTED, not just reported.
 
-Reconstructs the hardware failure of 2026-08-04 (plushie -> blue bowl):
+Reconstructs a hardware failure (plushie -> blue bowl):
 
     Verify [birdview] inside(stuffed animal, blue bowl) -> fail (3d, conf=0.91)
                       3d xy_ok=False dz=+5.1cm

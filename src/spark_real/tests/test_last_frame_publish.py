@@ -54,9 +54,8 @@ def _frame(tag, h=8, w=8):
 
 # 0. Control: the shape this replaced really does tear
 #
-# The fixed code cannot exhibit the bug, so this reproduces the OLD write
-# pattern -- three independent module globals, assigned one at a time -- in a
-# scratch namespace, to show the defect was real and not theoretical. If this
+# This reproduces the naive write pattern -- three independent module globals,
+# assigned one at a time -- in a scratch namespace, to show it really tears. If this
 # ever stops tearing, the interpreter has changed, not the argument.
 
 
@@ -221,7 +220,7 @@ def test_click_detect_uses_one_camera_for_rgb_depth_and_calibration(monkeypatch)
 
     def _fake_point_prompt(pipeline, rgb, depth, px, py, label="", cam_name=None):
         # A competing producer publishes the OTHER camera right here, exactly
-        # where the handler used to re-read state.last_cam_name.
+        # where a handler re-reading state.last_cam_name would see it.
         state.set_last_frame(rgb_bird, depth_bird, "birdview")
         used["rgb_tag"] = int(rgb[0, 0, 0])
         used["depth_tag"] = float(depth[0, 0])

@@ -1,6 +1,6 @@
 """The remembered-region (spatial) verification rung.
 
-Pins the 2026-08-20 design: identity is carried by the APPROVED scene's
+Pins the design: identity is carried by the APPROVED scene's
 geometry, never by re-matching labels -- the property that makes the rung
 work for a tray of identical sockets and for slots that vanish when filled.
 """

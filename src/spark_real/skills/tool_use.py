@@ -94,7 +94,7 @@ def constrained_scrub(ex, params: dict, name: str = "constrained_scrub"):
     return _done(name, t0, held, f"{cycles} cycles x {steps} points, tool held={held}")
 
 
-@spark_skill("wipe", "Alias of constrained_scrub (paper grammar name).",
+@spark_skill("wipe", "Alias of constrained_scrub.",
              {"target_label": str, "n_cycles": int, "scrub_radius_m": float, "pattern": str})
 def wipe(ex, params: dict):
     return constrained_scrub(ex, params, name="wipe")

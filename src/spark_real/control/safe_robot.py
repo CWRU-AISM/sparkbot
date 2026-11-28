@@ -558,13 +558,11 @@ class SafeRobot:
             return True
         # A joint row carries no TCP pose, so the workspace box cannot be
         # applied here without forward kinematics we do not have. The elbow
-        # singularity barrier IS evaluable from q alone, and it is the only
-        # test the previous single-row handler enforced -- so enforcing it on
-        # every row is strict parity plus the rows that used to be skipped.
+        # singularity barrier IS evaluable from q alone, so it is enforced on
+        # every row.
         #
-        # Do NOT reintroduce a "no FK available -> return True" branch: that
-        # is what silently turned this predicate into a no-op and left
-        # movej([q1..q6]) completely unvalidated.
+        # Do NOT add a "no FK available -> return True" branch: it would turn
+        # this predicate into a no-op and leave movej([q1..q6]) unvalidated.
         if self._cfg.eps_singularity <= 0:
             return True
         q2 = float(q[2])

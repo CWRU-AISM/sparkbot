@@ -35,14 +35,10 @@ from spark_bench.libero_pro.primitives.drawer_geometry import (
 
 __all__ = ['handle_open_drawer']
 
-# Frontal-hook parameters, chosen on LIBERO-90 drawer scenes (the training split; real SAM3 bars, no
-# oracle), not from demonstrations. Bottom drawer, task 6: pitch 34 / 60 deg x hook -10/5/11/25 mm:
-# 0,1,4,2 / 0,1,4,4 of 4. The top drawer is not hooked: the frontal hook never opened it (stalls at 3-5 mm,
-# 18 / 35 mm ride over the bar) and the top-down pinch opened it 14/15. (The perceived bar sits ~7 mm
-# above the bar centre: SAM3 sees its upper face.)
+# Hook parameters tuned on LIBERO-90 drawer scenes. The top drawer is not hooked: the top-down pinch
+# opens it. (The perceived bar sits ~7 mm above the bar centre: SAM3 sees its upper face.)
 _PITCH_DEG = 60.0       # approach pitched this far below horizontal
 _ENTRY_DZ = 0.025       # hook point above the perceived bar
-# Pull, task 6: seat bias 0 / 6 / 12 mm x 8 / 16 steps: 0,0 / 4,4 / 4,4 of 4.
 _PULL_LEN = 0.16        # pull length, in _PULL_STEPS equal steps
 _PULL_STEPS = 8
 _SEAT = 0.012           # bias along the approach while pulling, keeps the fingertip seated

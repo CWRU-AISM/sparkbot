@@ -155,7 +155,7 @@ def assert_no_motion(ex):
     """No REPLAY motion. One exception, narrowly allowed: the straight-up
     unocclude lift executor_verify._unocclude_for_verify runs BEFORE looking,
     because the arm parks over the placement it is about to photograph and
-    would otherwise hide it (added 2026-08-20). That lift is vertical-only,
+    would otherwise hide it. That lift is vertical-only,
     touches no gripper, and dispatches nothing, so the invariant this function
     exists to protect -- a verdict must never re-run the task -- is unchanged.
     Anything lateral, downward, gripper-ward, or re-dispatched still fails.

@@ -38,10 +38,9 @@ function setStep(id){
 
 // Log
 // ts (optional): seconds since the epoch, from the server, marking when the
-// event ACTUALLY happened. Without it every line is stamped at render time,
-// which is why a batch of progress entries used to render with one identical
-// timestamp -- the clock being read was the browser's, at paint, not the
-// robot's, at the step. Callers with a real event time should pass it.
+// event ACTUALLY happened. Without it every line is stamped by the browser at
+// render time, so a batch of progress entries shares one timestamp. Callers
+// with a real event time should pass it.
 function log(msg,cls='',ts=null){
   const el=document.getElementById('log');
   const t=new Date(ts!=null?ts*1000:Date.now()).toLocaleTimeString('en',{hour12:false});

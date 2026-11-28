@@ -200,8 +200,8 @@ def test_watchdog_retraction_is_refused_when_an_operator_stop_landed():
     """
     The window: the watchdog aborts, the primitive unwinds, the OPERATOR
     presses stop, and only then does the handler try to clear the flag. The
-    flat `executor._abort = False` it used to run discarded that stop and the
-    run carried on driving the arm.
+    flat `executor._abort = False` would discard that stop and the run would
+    carry on driving the arm.
     """
     ex = _WatchdogExecutor()
     ex.arm()

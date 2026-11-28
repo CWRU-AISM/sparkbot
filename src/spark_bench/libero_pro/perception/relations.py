@@ -79,11 +79,10 @@ def _relation_choose(instances: list, instruction: str, pick_noun: str, locate) 
         # "the bowl ON the ramekin / cookie box / cabinet". Trust the anchor unless it is missing or sits on
         # one of the pick instances themselves (SAM3's "ramekin" landed on the other black bowl in the
         # spatial swap layout); then the stacked instance is the one standing clear above its twins.
-        # Height alone regressed the task-perturbed cell, where both bowls stand raised (spatial 5 task 0/10).
+        # Height alone is not enough: in some layouts both bowls stand raised.
         # an anchor detection that IS a twin sits at the twin's own height; an object resting ON the anchor
         # stands above it (the bowl on the stove: the stove mask is right under it and must not count)
-        # (5 cm / 2.5 cm: at 3 cm / 1.5 cm a 'ramekin' mask on the twin bowl still read as a real anchor and
-        # bound the twin in 4/10 spatial 5 position trials)
+        # (5 cm / 2.5 cm: at 3 cm / 1.5 cm a 'ramekin' mask on the twin bowl still reads as a real anchor)
         on_twin = px is not None and any(
             np.linalg.norm(xy(d) - np.asarray(px, float)[:2]) < 0.05
             and abs(float(d.position_3d[2]) - float(px[2])) < 0.025 for d in instances)

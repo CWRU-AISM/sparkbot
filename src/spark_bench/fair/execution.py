@@ -92,10 +92,10 @@ def _attempt_ok(env, trial_meta: Optional[dict], n_grasps_before: int = 0) -> bo
 
     Under SPARK_NO_ORACLE the robot's own evidence decides: the attempt failed only if the executor
     aborted on a scene diff or the attempt's last grasp came up empty or slipped. Otherwise (assisted
-    runs) the simulator predicate decides, as before.
+    runs) the simulator predicate decides.
     """
     tree_ok = trial_meta.pop('tree_ok', None) if trial_meta is not None else None   # cfg.post_conditions only
-    # SPARK_ORACLE_RETRY=1 (the RATs / CaP-Agent0 protocol of Table 1): the success check after an attempt
+    # SPARK_ORACLE_RETRY=1 (the retry-on-success-check protocol): the success check after an attempt
     # decides the retry, while every other mid-episode read stays gated by SPARK_NO_ORACLE.
     if not _no_oracle() or os.environ.get('SPARK_ORACLE_RETRY') == '1':
         try:
@@ -114,10 +114,8 @@ def _attempt_ok(env, trial_meta: Optional[dict], n_grasps_before: int = 0) -> bo
 
 
 def _settle(env, steps: int = 20) -> None:
-    """Hold still for ~1 s before a post-execution success read: the read used to fire the instant
-    the plan ended, while a released item was still dropping into its container (butter: the box
-    was in the basket in the wrist frames, the read said no, and the recovery re-plan took it back
-    out)."""
+    """Hold still for ~1 s before a post-execution success read, so a released item has dropped
+    into its container before the read."""
     try:
         for _ in range(steps):
             env.step(np.zeros(7))
@@ -353,7 +351,7 @@ def _layered_recovery(env, model, data, cfg: FairConfig, sam3,
         n_g = len(meta.get('grasp_outcomes') or [])
         _execute(env, score_cur, det_cur, instruction, cfg, sam3,
                   prompts=prompts, trial_meta=trial_meta)
-        # Assisted runs: the predicate, as before. SPARK_NO_ORACLE: the robot's own evidence, so a
+        # Assisted runs: the predicate. SPARK_NO_ORACLE: the robot's own evidence, so a
         # retry that worked is not re-executed on the solved scene.
         if _attempt_ok(env, meta, n_g):
             return True

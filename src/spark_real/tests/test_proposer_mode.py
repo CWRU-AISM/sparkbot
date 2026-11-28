@@ -183,9 +183,9 @@ def test_off_keeps_the_mask_quality_gate_up(rig):
     assert dets["plushie"].low_quality is True
     # But it is NOT reprompted. The blob is round, and round is a true fact
     # about the object that no synonym changes -- so the retry could only ever
-    # end where it began, at a top-down grasp. Measured on a live run
-    # (2026-08-18) this loop burned 18s of every 30s camera pass and rejected
-    # all 24 of its attempts. The flag stays up; only the futile retry goes.
+    # end where it began, at a top-down grasp. Measured on a live run,
+    # this loop burns 18s of every 30s camera pass and rejects all 24 of its
+    # attempts. The flag stays up; only the futile retry goes.
     assert dets["plushie"].reprompt_attempts == 0
     assert hasattr(dets["bowl"], "axis_trust")
 

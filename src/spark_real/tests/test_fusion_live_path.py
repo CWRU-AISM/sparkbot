@@ -7,9 +7,9 @@ these tests do not call the gate. They call the REAL
 ``detection_map`` -> ``grasp_strategy.resolve_strategy()``, with only SAM3 and
 the camera replaced, and assert the gate's numbers arrive at the far end.
 
-The plushie case is the headline: SAM3 confidence 0.24 with a reported
-aspect_ratio of 3.14 used to clear the yaw gate and earn a -68.9 deg wrist
-rotation off an OBB that meant nothing.
+The plushie case: SAM3 confidence 0.24 with a reported aspect_ratio of 3.14
+must not clear the yaw gate and earn a -68.9 deg wrist rotation off an OBB
+that means nothing.
 """
 
 import inspect

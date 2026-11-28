@@ -1,11 +1,9 @@
 """The container of a containment predicate is a PLAN-TIME reference frame.
 
-Three hardware runs on 2026-08-04 placed an object into a bowl, physically
-succeeded, and were all scored a failure by the same mechanism:
+A place into a bowl that physically succeeds can be scored a failure:
 
-    15:08 sideview: 'blue bowl' unbound -- nearest is 13.7cm from its plan-time position
-    15:59 birdview: 'bowl'      unbound -- nearest is  8.5cm
-    15:59 sideview: 'bowl'      unbound -- nearest is 17.3cm
+    sideview: 'blue bowl' unbound -- nearest is 13.7cm from its plan-time position
+    birdview: 'bowl'      unbound -- nearest is  8.5cm
     => VERIFY UNVERIFIED: no 3d pass vote (birdview=abstain, sideview=abstain)
 
 ``IdentityBinder._bind_static`` re-detects the container and demands it sit

@@ -24,7 +24,7 @@ def _pick_of(score):
 
 
 def test_prompt_priority_beats_later_phrasing():
-    # it-0 root cause: 'dark bowl' (5th phrasing, wrong twin) must not
+    # 'dark bowl' (5th phrasing, wrong twin) must not
     # shadow 'small round bowl' (1st phrasing, correct instance).
     det = _dm({'small round bowl': 0.93, 'dark bowl': 0.82, 'plate': 0.89})
     s = _scripted_plan(list(det), 'akita_black_bowl', 'plate', 'pick...',
@@ -33,7 +33,7 @@ def test_prompt_priority_beats_later_phrasing():
 
 
 def test_low_confidence_ghost_is_ineligible():
-    # it-2 (spatial task 5): 'black bowl' at conf 0.25 matches TWO hint
+    # (spatial task 5): 'black bowl' at conf 0.25 matches TWO hint
     # words but is a SAM3 ghost - the eligibility gate must drop it in
     # favour of the confident first-priority phrasing.
     det = _dm({'small round bowl': 0.89, 'black bowl': 0.25,
@@ -44,7 +44,7 @@ def test_low_confidence_ghost_is_ineligible():
 
 
 def test_confidence_is_not_a_tiebreak():
-    # it-2 (object task 0): 'Campbell soup can' at conf 0.95 is a
+    # (object task 0): 'Campbell soup can' at conf 0.95 is a
     # high-confidence false positive on the tomato-sauce can; the more
     # discriminative first-priority phrasing must win the tie.
     det = _dm({'can with alphabet letters': 0.88,
@@ -72,7 +72,7 @@ def test_more_hits_still_beats_priority():
 
 
 def test_priority_from_prompt_list_not_detmap_order():
-    # it-2b (object task 0): wrist-only detections are APPENDED by the
+    # (object task 0): wrist-only detections are APPENDED by the
     # camera merge, so det_map order had 'Campbell soup can' FIRST even
     # though 'can with alphabet letters' is the higher-priority prompt.
     # Priority must come from the ordered prompt list.
@@ -85,7 +85,7 @@ def test_priority_from_prompt_list_not_detmap_order():
 
 
 def test_wrist_only_binding_aliases_to_colocated_trackable_label():
-    # it-6: 'can with alphabet letters' is wrist-only (mask=None) so the
+    # 'can with alphabet letters' is wrist-only (mask=None) so the
     # agentview refresh loop can never re-detect it; a co-located (2cm)
     # agentview-tracked phrasing of the same object must carry the
     # binding instead.

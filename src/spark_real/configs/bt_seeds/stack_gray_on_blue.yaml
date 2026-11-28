@@ -1,4 +1,4 @@
-# Task 5 of the human-parity demo set: "stack the gray block on the blue block".
+# Seed tree for "stack the gray block on the blue block".
 #
 # The mirror of stack_blue_on_gray.yaml. Same two objects, roles swapped.
 # The swap lives HERE, in the tree, not in perception: SAM3 emits the same
@@ -13,14 +13,6 @@ objects: ["gray block", "blue block"]
 priority: 10
 promote: true
 verified: true
-provenance: >-
-  Captured from live-run library entry 8f5ff5dad2f9
-  ("stack the grey block on a blue block", success=1 fail=0). That run was
-  staged with two blue blocks so its target read "blue block 2"; the
-  instance suffix is dropped here because the human episodes for this task
-  stage exactly one of each. The label resolver binds a bare "blue block"
-  to whichever numbered instance exists if the scene is staged with more,
-  so the tree replays either way.
 notes: >-
   If the rig is deliberately staged with two blue blocks, pin a numbered
   variant instead -- "blue block" would bind to the lowest-numbered

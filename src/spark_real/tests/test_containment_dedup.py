@@ -1,8 +1,8 @@
 """Cross-label dedup must not delete an object out of the container it is in.
 
-The rig case, 2026-08-18 10:50:01: the plushie was released into the bowl, the
-verify re-detect found both, and the merge dropped the plushie because its
-centroid was 3cm from the bowl's::
+The rig case: the plushie is released into the bowl, the verify re-detect finds
+both, and a naive merge drops the plushie because its centroid is 3cm from the
+bowl's::
 
     Cross-label dedup: dropping plushie (69%), kept bowl (82%)
     verify_placed(plushie, bowl) -> abstain [none] 'plushie' unbound

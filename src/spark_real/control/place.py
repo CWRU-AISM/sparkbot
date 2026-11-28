@@ -876,8 +876,7 @@ class ReleaseMixin(ReleaseDipMixin):
         if released is False:
             logger.warning(
                 "Release FAILED: the jaws never opened (%s). Reporting failure "
-                "so recovery runs -- continuing here is what pressed a held "
-                "tool into the bench on 2026-08-24.", msg,
+                "so recovery runs instead of pressing a held tool down.", msg,
             )
             return ExecutionResult(
                 action_type="release",

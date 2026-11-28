@@ -169,10 +169,8 @@ def _scripted_plan(labels, pick_hint, place_hint, instruction,
     #   discriminative phrasing whenever only the wrist saw it.
     _BIND_MIN_CONF = 0.3
     # A word hit on a near-threshold detection is not evidence of an
-    # object: a 0.03-confidence ghost phrase bound the scripted plan to
-    # empty table (0 cm control, object task 2) while the real bottle sat
-    # under a phrase with no hint words. The confidence-free pass keeps
-    # a floor so the caller's own fallback wins over a ghost.
+    # object. The confidence-free pass keeps a floor so the caller's own
+    # fallback wins over a near-zero-confidence phrase.
     _BIND_FALLBACK_MIN_CONF = 0.1
     prompt_rank = {p: i for i, p in enumerate(prompts or [])}
 

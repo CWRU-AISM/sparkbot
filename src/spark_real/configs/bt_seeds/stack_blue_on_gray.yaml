@@ -1,4 +1,4 @@
-# Task 4 of the human-parity demo set: "stack the blue block on the gray block".
+# Seed tree for "stack the blue block on the gray block".
 #
 # This task and stack_gray_on_blue.yaml tokenise IDENTICALLY as a set
 # ("stack", "blue", "block", "gray"), so fuzzy retrieval alone cannot tell
@@ -13,12 +13,6 @@ objects: ["blue block", "gray block"]
 priority: 10
 promote: true
 verified: true
-provenance: >-
-  Captured verbatim from live-run library entry 730011ce2da1
-  ("stack the blue block on the grey block", success=1 fail=0), the only
-  green run of this exact task. Instruction respelled grey -> gray to
-  match the human corpus task string; the original spelling is kept as an
-  alias and the label resolver folds grey/gray at detection time anyway.
 notes: >-
   Uses the force-guarded `stack` primitive rather than
   move_to_keypoint + release, so the release height comes from contact

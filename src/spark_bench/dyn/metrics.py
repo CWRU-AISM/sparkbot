@@ -1,6 +1,6 @@
 """Per-trial latency metrics and the LIBERO-Displace summary.
 
-Summary CLI (paper numbers N10-N12):
+Summary CLI:
 
     python -m spark_bench.dyn.metrics results/dyn
 

@@ -1,24 +1,16 @@
-"""The planner prompt every reported number used, frozen (risk R1).
+"""The planner prompts, frozen.
 
 The UR10e system prompt is built from the auto-registered skills, so deleting a skill module would
-silently change what the planner sees. The hashes below were recorded on reconcile-jul07 (0fd07d2;
-the v4 runner snapshot c3aa15f gives the same prompt). skill_names.txt is the sorted union of the
-registered skills and the executor built-ins, one per line. The two phase-1 templates were frozen
-from the same source in WP1.
+silently change what the planner sees. Each SHA below is the SHA-256 of the committed prompt file.
+skill_names.txt is the sorted union of the registered skills and the executor built-ins, one per line.
 """
 import hashlib
 from pathlib import Path
 
 PROMPTS = Path(__file__).resolve().parents[1] / 'prompts'
-# Branch phys-fold: the cloth_fold / cloth_fold_single catalogue lines and the "fold the shirt"
-# guidance no longer name a robot. Every other line is the frozen text, whose hash was
-# eb00994124170a9179be76ec12f87fa2317156aead26d868f7b9cadb88d51eab (the prompt the reported numbers used).
 SYSTEM_SHA256 = '896f00aeb14b9e5f268e20428552ed4dcb5c072da962bcff1f10c45cd6746f30'
 SKILLS_SHA256 = '320951b0d58864a5185e4ccda3514028b56543fbf2f92b06d3edfdf0b3e6b916'
-# Franka and bimanual prompts: the same builder at reconcile-jul07 29c620b
-# (which still reproduces SYSTEM_SHA256 for ur10e). The bimanual text differs
-# from that build in one word: the site name before "cloth offsets" reads "Rig"
-# (site name removed for the release).
+# Franka and bimanual prompts: the same builder, per robot family.
 FAMILY_SHA256 = {
     'system_franka.txt': '1a0253b587e9f41b66b007c562796f0ed13c4049ab0de79d16c0ee166edf3059',
     'system_bimanual_franka.txt': 'bffe6adca48ede1c01df869897ca35408348ae7fd9b07aed6b117f6f97872a1e',

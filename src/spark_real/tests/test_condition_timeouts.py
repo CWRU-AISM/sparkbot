@@ -1,11 +1,9 @@
 """A primitive budget has to be satisfiable, or it is a scheduled abort.
 
-Rig, 2026-08-18: ``verify_placed`` is not in PAPER_TIMEOUTS_S, so it inherited
-DEFAULT_TIMEOUT_S = 8.0s while a full re-detect cost 30-62s. The watchdog fired
-at 10:49:15 -- 14 seconds before the operator's stop -- on every place, no
-matter how fast detection got. These tests pin the reconciliation from both
-ends: the scoped cost must fit the budget, and the budget must still catch a
-genuine hang.
+``verify_placed`` is not in DEFAULT_TIMEOUTS_S; without its own budget it would
+inherit DEFAULT_TIMEOUT_S = 8.0s while a full re-detect costs 30-62s, and the
+watchdog would fire on every place. These tests pin both ends: the scoped cost
+must fit the budget, and the budget must still catch a genuine hang.
 """
 
 import pathlib
@@ -39,7 +37,7 @@ def test_the_condition_leaves_are_no_longer_on_the_generic_default():
 def test_every_family_gets_a_condition_budget_not_just_the_ur10e():
     """A family with no timeouts: block must not inherit the 8s scheduled abort."""
     defaults = pt.default_timeouts()
-    assert defaults["verify_placed"] == pt.NON_PAPER_TIMEOUTS_S["verify_placed"]
+    assert defaults["verify_placed"] == pt.PERCEPTION_TIMEOUTS_S["verify_placed"]
     assert pt.timeout_for(defaults, "verify_placed") > pt.DEFAULT_TIMEOUT_S
 
 
@@ -56,11 +54,11 @@ def test_the_budget_still_catches_the_unscoped_run_that_hung():
     assert budget < 54.0
 
 
-def test_the_paper_table_is_left_alone():
-    """NON_PAPER_TIMEOUTS_S exists so PAPER_TIMEOUTS_S stays the paper's table."""
-    assert "verify_placed" not in pt.PAPER_TIMEOUTS_S
-    assert "verify_grasp" not in pt.PAPER_TIMEOUTS_S
-    assert set(pt.PAPER_TIMEOUTS_S) & set(pt.NON_PAPER_TIMEOUTS_S) == set()
+def test_motion_and_perception_budgets_are_disjoint():
+    """The perception-cost primitives stay out of DEFAULT_TIMEOUTS_S."""
+    assert "verify_placed" not in pt.DEFAULT_TIMEOUTS_S
+    assert "verify_grasp" not in pt.DEFAULT_TIMEOUTS_S
+    assert set(pt.DEFAULT_TIMEOUTS_S) & set(pt.PERCEPTION_TIMEOUTS_S) == set()
 
 
 def test_a_proprioceptive_check_gets_a_proprioceptive_budget():

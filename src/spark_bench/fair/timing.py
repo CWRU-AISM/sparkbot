@@ -1,9 +1,9 @@
-"""Per-trial wall-time accounting for the headline runner: planner (LLM) calls and SAM3 detection.
+"""Per-trial wall-time accounting for the LIBERO-PRO runner: planner (LLM) calls and SAM3 detection.
 
 ``install()`` wraps the planner's OpenAI-backend call and the SAM3 entry points (spark_core.sam3,
 spark_core.sim_detect) once; ``reset()`` at the start of a trial, ``snapshot()`` at its end. Nested calls
 (an entry point that calls another) are timed once, at the outermost level. The Gemini backend is not
-wrapped (the headline uses the open model).
+wrapped.
 """
 import functools
 import time

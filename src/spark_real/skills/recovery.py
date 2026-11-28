@@ -45,7 +45,7 @@ UNOCCLUDE_LIFT_M = 0.08
     },
 )
 def grasp_perturb(executor, params: dict):
-    """In-place reseat of a barely-missed grasp (paper tier-1 recovery)."""
+    """In-place reseat of a barely-missed grasp (tier-1 recovery)."""
     t0 = time.time()
     force = int(params.get("force", 80))
     d = float(params.get("magnitude", 0.006))

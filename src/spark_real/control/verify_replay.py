@@ -92,7 +92,7 @@ def _fail_has_evidence(outcome: VerifyOutcome) -> bool:
     ``verification.on_missing: fail`` turns "no predicate derivable" (a
     structural abstain, no capture, no vote) into a fail. Replaying a pick
     cycle off that opens the gripper on the strength of nothing at all, which
-    is the same "abstain moves the robot" bug the retry gate exists to stop.
+    the retry gate exists to stop: an abstain must not move the robot.
     A failed gate or a camera voting fail is evidence; nothing else is.
     """
     if any(v is False for v in (outcome.gates or {}).values()):

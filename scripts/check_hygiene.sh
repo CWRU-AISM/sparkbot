@@ -11,9 +11,16 @@ gate() {  # name, then the hits on stdin
 }
 
 # Machine, user and site paths. Shebang lines are allowed; expanduser of a user-given path is allowed;
-# the public repository's own URL is allowed.
-git grep -nIiE '/tmp\b|/usr/(share|bin)/|mv_sam3|spark_camp|spark_main_mirror|LIBERO_upstream|bryceag11|biqw|cis261638|bgrant1|aism|/home/|/scratch|/anvil|/projects/|~/|Path\.home|import modal|modal\.(com|run)|\bcwru\b|\bcheng\b|\bomen\b|192\.168\.' \
-  -- ':!scripts/check_hygiene.sh' | grep -vE '^[^:]+:1:#!' \
+# the public repository's own URL is allowed. Extra site and user names, one extended regex per line, come
+# from the file named by SPARK_HYGIENE_PATTERNS (default ~/.config/spark/hygiene_patterns) when it exists.
+pat='/tmp\b|/usr/(share|bin)/|/home/|/scratch|/projects/|~/|Path\.home|import modal|modal\.(com|run)|192\.168\.'
+extra=${SPARK_HYGIENE_PATTERNS:-$HOME/.config/spark/hygiene_patterns}
+if [ -f "$extra" ]; then
+  while IFS= read -r p; do [ -n "$p" ] && pat="$pat|$p"; done < "$extra"
+else
+  echo "note no site-name pattern file at $extra"
+fi
+git grep -nIiE "$pat" -- ':!scripts/check_hygiene.sh' | grep -vE '^[^:]+:1:#!' \
   | grep -vE 'github.com/CWRU-AISM/sparkbot|cwru-aism.github.io/spark-page' | gate "hardcoded paths and site names"
 
 # Decorative banners: separator prints and comment rules.

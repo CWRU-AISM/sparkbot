@@ -311,7 +311,7 @@ def test_report(replayed, capsys):
         pos = replayed[("shipped", "positive")][1]
         n_pos = sum(pos.values())
         print(
-            "\n  POSITIVE SIDE (the half that was previously not reported):\n"
+            "\n  POSITIVE SIDE:\n"
             f"    true-success episodes replayed : {n_pos}\n"
             f"    fused pass (verifier confirms) : {pos[PASS]} "
             f"({100.0 * pos[PASS] / max(n_pos, 1):.0f}% recall)\n"

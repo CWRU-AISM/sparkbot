@@ -213,7 +213,7 @@ class AbortMixin:
 # DEFAULT_TIMEOUT_S is applied to any primitive not named here.
 DEFAULT_TIMEOUT_S = 8.0
 
-PAPER_TIMEOUTS_S: Dict[str, float] = {
+DEFAULT_TIMEOUTS_S: Dict[str, float] = {
     "move_to_keypoint": 4.0,
     "move_relative": 2.0,
     "grasp": 1.0,
@@ -226,8 +226,7 @@ PAPER_TIMEOUTS_S: Dict[str, float] = {
 }
 
 
-# Primitives whose cost is perception, not motion. Kept separate so
-# PAPER_TIMEOUTS_S stays exactly the paper's table.
+# Primitives whose cost is perception, not motion, kept apart from the motion budgets.
 #
 # verify_placed budget, from measured cost:
 #   scoped cost   1 prompt x 2 contributing cameras         = 2 SAM3 passes
@@ -236,7 +235,7 @@ PAPER_TIMEOUTS_S: Dict[str, float] = {
 #   worst case    2 x 7.5 + 1                               ~ 16s
 #   budget        16s + margin                              = 25.0s
 # Shrink this as raw SAM3 latency comes down.
-NON_PAPER_TIMEOUTS_S: Dict[str, float] = {
+PERCEPTION_TIMEOUTS_S: Dict[str, float] = {
     "verify_placed": 25.0,
     # Pure proprioception: a gripper register read. Anything approaching this
     # is a wedged RTDE link, not a slow check.
@@ -245,22 +244,22 @@ NON_PAPER_TIMEOUTS_S: Dict[str, float] = {
 
 
 def default_timeouts() -> Dict[str, float]:
-    """Paper-spec per-primitive budgets plus the perception-cost primitives."""
-    out = dict(PAPER_TIMEOUTS_S)
-    out.update(NON_PAPER_TIMEOUTS_S)
+    """Per-primitive motion budgets plus the perception-cost primitives."""
+    out = dict(DEFAULT_TIMEOUTS_S)
+    out.update(PERCEPTION_TIMEOUTS_S)
     return out
 
 
 def load_timeouts(profile=None, family: Optional[str] = None) -> Dict[str, float]:
     """
-    Resolve per-primitive timeouts, paper defaults overlaid by YAML.
+    Resolve per-primitive timeouts, defaults overlaid by YAML.
 
     Merges any ``timeouts:`` block from the resolved RobotProfile
     (``profile.raw``) or from ``configs/<family>_default.yaml``.
 
     A ``default:`` key inside the YAML block overrides DEFAULT_TIMEOUT_S for
     unlisted primitives and is stored under the special key ``"default"``.
-    Any malformed entry is skipped with a warning; the paper value stands.
+    Any malformed entry is skipped with a warning; the default value stands.
     """
     timeouts = default_timeouts()
     timeouts["default"] = DEFAULT_TIMEOUT_S

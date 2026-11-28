@@ -130,7 +130,7 @@ def test_metric_extents_are_not_biased_by_trimming():
 
 
 def test_outlier_pixels_no_longer_set_the_extent():
-    """Two stray far pixels used to define max()-min(). Now they are trimmed."""
+    """Two stray far pixels must not define max()-min(); they are trimmed."""
     mask, depth = _render(lambda x, y: 0.02, _rect(0.06, 0.05, 0.0), seed=3)
     clean = _world_xy_pca_obb(
         mask, depth, CAM_POS, CAM_MAT, fx=F, fy=F, cx_k=CX, cy_k=CY, use_opencv=True

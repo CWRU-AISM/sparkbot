@@ -1,7 +1,7 @@
 """Regressions for blended multi-waypoint motion on the UR10e.
 
-The arm used to decelerate to a full stop at every waypoint of a path that was
-known in advance. Blending issues that path as ONE URScript program of
+Without blending the arm decelerates to a full stop at every waypoint of a path
+that is known in advance. Blending issues that path as ONE URScript program of
 ``movej(..., r=)`` rows so it never stops between transit waypoints.
 
 Five things must hold and each one gets a test here:
@@ -416,8 +416,8 @@ def test_blend_off_leaves_the_transport_sequence_untouched(monkeypatch):
     assert ex._transport_to(PLACE, target_label="bowl") is True
     kinds = [c[0] for c in ex.calls]
     # lift -> check -> above_target -> check -> place_standoff -> servo.
-    # The third move_to is the standoff: the servo used to be handed the WHOLE
-    # drop from safe_z and spend its slowest seconds crawling through free space.
+    # The third move_to is the standoff, so the servo is not handed the WHOLE
+    # drop from safe_z to crawl through free space at its slowest.
     assert kinds == [
         "move_to", "grip_ok", "move_to", "grip_ok", "move_to", "servo_to"
     ], kinds
@@ -652,8 +652,8 @@ def test_env_switch_overrides_the_config_default(monkeypatch):
 def test_servo_stall_exit_still_applies_after_a_blended_path(monkeypatch):
     """A blended path that ends in a servo descent keeps the stall exit.
 
-    4 mm of unreachability used to cost 15.01 s of continuous speedl. Blending
-    must not resurrect that, so this drives the REAL blended path into the REAL
+    4 mm of unreachability must not cost 15 s of continuous speedl. Blending
+    must keep that, so this drives the REAL blended path into the REAL
     CartesianServo against a plant with a hard floor 4 mm above the target.
     """
     pytest.importorskip("pyroki")
