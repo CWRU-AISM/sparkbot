@@ -72,6 +72,8 @@ class SPARKPlanner(LLMClient):
         # SPARK_PROMPT=v2 selects system_<family>_v2.txt; unset reads the frozen prompt.
         variant = os.environ.get("SPARK_PROMPT", "").strip()
         name = f"system_{self.robot_family}_{variant}.txt" if variant else f"system_{self.robot_family}.txt"
+        if not (PROMPTS_DIR / name).exists():
+            raise FileNotFoundError(f"SPARK_PROMPT={variant} needs {PROMPTS_DIR / name}, which does not exist")
         return skillset.restrict_prompt(load_prompt(name))
 
     def _generate_phase1(self, contents) -> str:

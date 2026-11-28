@@ -98,7 +98,7 @@ def plan_llm(instruction: str, labels: list, pick_hint: str = '', place_hint: st
     (None under SPARK_REQUIRE_PLANNER=1); an error returns None."""
     try:
         # The v2 prompt is written per robot; this simulator's arm is a Franka. Unset keeps the frozen prompt.
-        planner = SPARKPlanner(robot_family='franka') if os.environ.get('SPARK_PROMPT') else SPARKPlanner()
+        planner = SPARKPlanner(robot_family='franka') if os.environ.get('SPARK_PROMPT', '').strip() else SPARKPlanner()
         hint, has_compound = _hint_instruction(instruction, pick_hint, place_hint, det_map, no_bddl_hints,
                                                picks, places, pick_counts)
         detection_details = []
