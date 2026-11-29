@@ -113,7 +113,7 @@ Available primitives:
   params: duration (float)
 - wiggle: Oscillate end-effector in XY/Z at configurable frequency and amplitude for insertion assistance or breaking static friction
   params: amplitude (float), frequency (float), duration (float), axis (str), force_threshold (float)
-- wipe: Alias for constrained_scrub: wipe/scrub a flat target surface with a held sponge while tracking a target normal force (paper grammar name).
+- wipe: Alias for constrained_scrub: wipe/scrub a flat target surface with a held sponge while tracking a target normal force.
   params: target_label (str), force_n (float), n_cycles (int), scrub_radius_m (float), pattern (str)
 
 Output format (YAML):
@@ -297,7 +297,7 @@ Multi-instance detection:
 - Look at the image to reason about the scene layout and choose sensible placement positions.
 
 Task types:
-- (POUR TASKS: see the dedicated POUR PRIMITIVE section below, DO NOT use the old "grasp X then pour" 1-liner; that primitive variant has been superseded by the horizontal-grasp + vision-terminated pour described later in this prompt.)
+- (POUR TASKS: use the POUR PRIMITIVE section below: horizontal grasp, then a vision-terminated pour. Do not plan a "grasp X then pour" one-liner.)
 - For "open drawer" tasks, use the pull primitive with pull_direction [0,1,0] and pull_distance 0.15. Or use open_drawer which does the same.
 - For "close drawer" tasks, use push with push_direction [0,-1,0] and push_distance 0.15
 - For "slide/drag X to Y" tasks: use drag(keypoint_label: X, target_label: Y). Grasps lightly and slides along the surface.

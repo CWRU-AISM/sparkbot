@@ -8,12 +8,12 @@ import hashlib
 from pathlib import Path
 
 PROMPTS = Path(__file__).resolve().parents[1] / 'prompts'
-SYSTEM_SHA256 = '896f00aeb14b9e5f268e20428552ed4dcb5c072da962bcff1f10c45cd6746f30'
+SYSTEM_SHA256 = 'fab6361e7671a3ebce9d2099db911c5e010131bf31c91d59f16bfd915a2c6251'
 SKILLS_SHA256 = '320951b0d58864a5185e4ccda3514028b56543fbf2f92b06d3edfdf0b3e6b916'
 # Franka and bimanual prompts: the same builder, per robot family.
 FAMILY_SHA256 = {
-    'system_franka.txt': '1a0253b587e9f41b66b007c562796f0ed13c4049ab0de79d16c0ee166edf3059',
-    'system_bimanual_franka.txt': 'bffe6adca48ede1c01df869897ca35408348ae7fd9b07aed6b117f6f97872a1e',
+    'system_franka.txt': 'dee62a3f2b4045476e228a979bf5b3c639a821793836c8b26661d2ba1286ea42',
+    'system_bimanual_franka.txt': 'a350619d5582c253b273acc326e5b2ebc2721789c5d2b98e6538519b12a383ed',
 }
 PHASE1_SHA256 = {
     'prompt_generation.txt': '743fa4b0d82e6d07e3753f0d2a1d3babe4b47a840a2cfdc7690aa0d34d2af598',
