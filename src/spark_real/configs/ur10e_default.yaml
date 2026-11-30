@@ -127,6 +127,7 @@ placement:
   pointing_crop_margin_px: 40       # border kept around the container in the image sent to the planner
   pointing_max_reasks: 1            # extra requests after a missing / outside point, then the slot index
   pointing_coord_scale: 1000        # reply coordinates run 0..scale across the crop; 0 = crop pixels
+  pointing_upscale_px: 768          # the crop is enlarged to this long side for the request; 0 = sent as is
   pointing_min_mask_px: 300         # smaller SAM3 mask is not a compartment
   pointing_max_mask_frac: 0.6       # of the container mask; larger is the whole container
   pointing_min_inside_frac: 0.8     # share of the SAM3 mask that must lie on the container

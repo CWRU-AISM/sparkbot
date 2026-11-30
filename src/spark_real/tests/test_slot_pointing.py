@@ -214,3 +214,21 @@ def test_frontend_toggle_starts_off_and_switches_without_a_restart(monkeypatch):
     assert "_pointedSlotsToggle(this)" in box and "checked" not in box
     for family in ("ur10e", "franka", "bimanual_franka"):
         assert not family_block(None, family, "placement").get("pointed_slots", False)
+
+
+def test_crop_is_enlarged_for_the_request_and_the_reply_maps_back():
+    from spark_real.control.place import DEFAULTS, ask_slot_point
+
+    sent = []
+
+    class Planner:
+        def generate(self, parts, **kw):
+            sent.append(parts[1])
+            return '{"point": [384, 192]}'   # pixels of the enlarged image
+
+    crop = np.zeros((100, 200, 3), np.uint8)
+    pt = ask_slot_point(Planner(), crop, "a spoon", {**DEFAULTS, "pointing_coord_scale": 0})
+    assert sent[0].shape[:2] == (384, 768)
+    assert pt == (100.0, 50.0)
+    ask_slot_point(Planner(), crop, "a spoon", {**DEFAULTS, "pointing_upscale_px": 0})
+    assert sent[1] is crop

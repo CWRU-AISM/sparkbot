@@ -1602,6 +1602,7 @@ DEFAULTS = {
     "pointing_crop_margin_px": 40,     # image border kept around the container in the crop sent to the planner
     "pointing_max_reasks": 1,          # extra requests after a missing / outside point, then the index path
     "pointing_coord_scale": 1000,      # reply coordinates run 0..scale across the crop (Qwen-VL style); 0 = crop pixels
+    "pointing_upscale_px": 768,        # the crop is enlarged to this long side for the request; 0 = sent as is
     "pointing_min_mask_px": 300,       # a smaller SAM3 mask is not a compartment
     "pointing_max_mask_frac": 0.6,     # of the container mask; a larger SAM3 mask is the whole container
     "pointing_min_inside_frac": 0.8,   # share of the SAM3 mask that must lie on the container
@@ -1669,22 +1670,24 @@ def ask_slot_point(planner, crop, held, cfg, hint=""):
     The function name is what run_timing records as the caller ("by") of this request.
     """
     h, w = crop.shape[:2]
+    k = max(1.0, float(cfg.get("pointing_upscale_px") or 0) / max(h, w))
+    img = cv2.resize(crop, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC) if k > 1 else crop
     scale = float(cfg["pointing_coord_scale"] or 0)
     coords = (
         f"Give x and y on a 0 to {scale:g} scale: [0, 0] is the top-left corner of the image and "
         f"[{scale:g}, {scale:g}] is the bottom-right corner."
         if scale > 0
-        else f"Give x and y in pixels; the image is {w} wide and {h} high, [0, 0] is the top-left corner."
+        else f"Give x and y in pixels; the image is {img.shape[1]} wide and {img.shape[0]} high, [0, 0] is the top-left corner."
     )
     text = PROMPT.format(held=held, coords=coords) + (" " + hint if hint else "")
-    reply = planner.generate([text, crop], tag="point_slot", json_only=True)
+    reply = planner.generate([text, img], tag="point_slot", json_only=True)
     pt = parse_point(reply)
     logger.info("[point-slot] planner reply %r -> %s", str(reply)[:120], pt)
     if pt is None:
         return None
     if scale > 0:
         return pt[0] * w / scale, pt[1] * h / scale
-    return pt
+    return pt[0] / k, pt[1] / k
 
 
 def _sam3_point(pipeline, rgb, depth, px, py, cam):
