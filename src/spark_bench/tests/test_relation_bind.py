@@ -55,3 +55,17 @@ def test_place_clause_is_not_a_pick_relation():
     locate = lambda p: np.array([0.2, 0.2, 0.0])
     assert _relation_choose([a, b], "pick up the alphabet soup and place it in the basket", "alphabet soup", locate) is None
     assert _relation_choose([a, b], "put the bowl on the plate", "bowl", locate) is None
+
+
+def test_not_between_takes_the_far_instance(monkeypatch):
+    from spark_bench.libero_pro.perception import relations
+    text = "Pick the akita black bowl not between the plate and the ramekin and place it on the plate"
+    between, other = det(-0.05, 0.20), det(-0.19, 0.31)
+    anchors = {"plate": (0.06, 0.19), "ramekin": (-0.19, 0.21)}
+    locate = lambda phrase: next((np.array([*p, 0.0]) for k, p in anchors.items() if k in phrase), None)
+    monkeypatch.setattr(relations, 'ANCHOR_PHRASES', False)
+    assert _relation_choose([between, other], text, "black bowl", locate) is None
+    monkeypatch.setattr(relations, 'ANCHOR_PHRASES', True)
+    for order in ([between, other], [other, between]):
+        chosen, rule = _relation_choose(order, text, "black bowl", locate)
+        assert chosen is other and rule == 'not between'

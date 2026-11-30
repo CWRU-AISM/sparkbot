@@ -77,6 +77,7 @@ Simulation (`spark_bench`, `spark_core`, `scripts/`):
 | `SPARK_PHRASES_V2` | off | `1` (token `_ph`): the audited detection phrase table |
 | `SPARK_PICK_REGROUND` | `0` | `1` (token `_rg`): the wrist camera re-grounds the pick target before the grasp |
 | `SPARK_PICK_REGROUND_GATE_M` | `0.18` | largest accepted re-ground shift in metres (token `_rgs` sets 0.05) |
+| `SPARK_ANCHOR_PHRASES` | `0` | `1`: a relation anchor ("the bowl next to the ramekin") that is not detected is searched again under its other phrases; "not between" is parsed |
 | `SPARK_FAST_CLOSE` | `1` (`env.sh`: `0`) | `1` ends a gripper close once the fingers settle; `0` runs the full 300 steps |
 | `SPARK_IGNORE_DONE` | off (`env.sh`: `1`) | `1` keeps LIBERO's `done` out of the motion loops, so a release finishes |
 | `SPARK_OBB_TILT_FIT` | off (`spark_real` sets `1` on import) | `1` grows the top surface of a mask along a tilted table before the box fit |

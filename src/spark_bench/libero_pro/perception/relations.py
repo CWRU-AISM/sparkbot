@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
 import time
 from typing import Optional
@@ -16,8 +17,12 @@ from spark_bench.libero_pro.perception.detect import DetectionResult, _detect_on
 
 log = logging.getLogger(__name__)
 
+# anchor named by the instruction but not detected: retry its other phrases; parse 'not between'
+ANCHOR_PHRASES = os.environ.get('SPARK_ANCHOR_PHRASES') == '1'
+ANCHOR_SAME_M = 0.03
+
 _REL_CLAUSE = re.compile(
-    r"\b(between\s+(?:the\s+)?(?P<a>.+?)\s+and\s+(?:the\s+)?(?P<b>.+?)"
+    r"\b((?P<neg>not\s+)?between\s+(?:the\s+)?(?P<a>.+?)\s+and\s+(?:the\s+)?(?P<b>.+?)"
     r"|(?P<rel>next to|beside|on top of|on|in the (?:top|middle|bottom) (?:drawer|layer) of"
     r"|in|inside|under|from)\s+(?:the\s+)?(?P<x>.+?))"
     r"(?=\s+and\s+(?:place|put))")  # a pick relation is always followed by its own place clause
@@ -68,10 +73,16 @@ def _relation_choose(instances: list, instruction: str, pick_noun: str, locate) 
         return None
     xy = lambda d: np.asarray(d.position_3d, float)[:2]
     if m.group('a'):
+        if m.group('neg') and not ANCHOR_PHRASES:
+            return None
         pa, pb = locate(m.group('a')), locate(m.group('b'))
         if pa is None or pb is None:
             return None
         mid = (np.asarray(pa, float)[:2] + np.asarray(pb, float)[:2]) / 2
+        if m.group('neg'):   # an instance on an anchor is the anchor itself, not a candidate
+            far = [d for d in instances
+                   if min(np.linalg.norm(xy(d) - np.asarray(p, float)[:2]) for p in (pa, pb)) > ANCHOR_SAME_M]
+            return (max(far, key=lambda d: np.linalg.norm(xy(d) - mid)), 'not between') if far else None
         return min(instances, key=lambda d: np.linalg.norm(xy(d) - mid)), 'between'
     rel, x = m.group('rel'), m.group('x')
     px = locate(x)
@@ -225,13 +236,19 @@ def relation_bind_pick(det: DetectionResult, target_hint: str, instruction: str,
                 except Exception:  # noqa: BLE001 - no extent: the detection's own position below
                     pass
             return det.det_map[k].position_3d
-        try:
-            found = _detect_one_cam(sam3, det.rgb, det.depth, [phrase], det.cam, cfg.cam_width,
-                                    cfg.cam_height, set())
+        tries = [phrase]
+        if ANCHOR_PHRASES:   # 'ramekin' finds nothing on some textures where 'small white cup' does
+            tries += [q for ps in _OBJ_VISUAL_PROMPTS.values() if phrase in ps for q in ps if q != phrase]
+        for ph in dict.fromkeys(tries):
+            try:
+                found = _detect_one_cam(sam3, det.rgb, det.depth, [ph], det.cam, cfg.cam_width,
+                                        cfg.cam_height, set())
+            except Exception:
+                return None
             found = [f for f in found if f.position_3d is not None]
-            return max(found, key=lambda f: float(f.confidence)).position_3d if found else None
-        except Exception:
-            return None
+            if found:
+                return max(found, key=lambda f: float(f.confidence)).position_3d
+        return None
     noun = label if label.lower() in instruction.lower() else target_hint.replace('_', ' ')
     _seen = {}
 
